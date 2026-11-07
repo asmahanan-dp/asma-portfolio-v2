@@ -1,0 +1,107 @@
+/* Shared AI WORLD REALM language. Every selector is scoped to the post-intro tree. */
+.portfolio--director {
+  --realm-void: #04050c;
+  --realm-deep: #070a18;
+  --realm-panel: #0b1024cc;
+  --realm-line: #2c3a63;
+  --realm-line-soft: #1a2444;
+  --realm-ink: #f2f3fb;
+  --realm-muted: #aeb8d6;
+  --realm-accent: #7c6cff;
+  --realm-accent-hot: #a99cff;
+  --realm-cyan: #6fd6ff;
+  --realm-warm: #d8b7a0;
+  --realm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --realm-progress: 0;
+  background: var(--realm-void);
+}
+
+/* ---------- shared atmosphere ---------- */
+.portfolio--director .realm-fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.portfolio--director .realm-fx__shafts { position: absolute; inset: -20%; }
+.portfolio--director .realm-fx__shafts span { position: absolute; display: block; filter: blur(38px); opacity: .5; }
+.portfolio--director .realm-fx__shafts span:nth-child(1) { top: -10%; left: 4%; width: 30vw; height: 120vh; transform: rotate(14deg); background: linear-gradient(180deg, transparent, #4f7dff26 28%, #8a63ff1f 55%, transparent 80%); }
+.portfolio--director .realm-fx__shafts span:nth-child(2) { top: -20%; right: 8%; width: 22vw; height: 130vh; transform: rotate(-11deg); background: linear-gradient(180deg, transparent, #7c5cff2b 34%, #6fd6ff17 60%, transparent 82%); }
+.portfolio--director .realm-fx__shafts span:nth-child(3) { top: 20%; left: 44%; width: 16vw; height: 90vh; transform: rotate(4deg); background: linear-gradient(180deg, transparent, #6fd6ff1c 45%, transparent 78%); }
+.portfolio--director .realm-fx__grid { position: absolute; left: -40%; right: -40%; bottom: -18%; height: 62vh; transform: perspective(700px) rotateX(62deg); transform-origin: center top; background: repeating-linear-gradient(90deg, transparent 0 7.9%, #8fa6e014 7.9% 8%, transparent 8% 16%), repeating-linear-gradient(0deg, transparent 0 7.9%, #8fa6e012 7.9% 8%, transparent 8% 16%); border-top: 1px solid #9bb2ea22; mask-image: linear-gradient(0deg, #000 10%, transparent 88%); }
+.portfolio--director .realm-fx__haze { position: absolute; inset: 0; background: radial-gradient(60% 50% at 70% 18%, #4735a829, transparent 70%), radial-gradient(50% 40% at 20% 75%, #1b4f8a1f, transparent 72%); }
+.portfolio--director .realm-fx__grain { position: absolute; inset: -50%; opacity: .05; background-image: radial-gradient(#fff 0.6px, transparent 0.8px), radial-gradient(#fff 0.5px, transparent 0.7px); background-size: 3px 3px, 5px 5px; background-position: 0 0, 2px 3px; }
+.portfolio--director .realm-fx__scan { position: absolute; inset: 0; opacity: .16; background: repeating-linear-gradient(0deg, #0000 0 2px, #000 2px 3px); }
+.portfolio--director .realm-fx__vignette { position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 40%, transparent 55%, #04050cd9 100%); }
+.portfolio--director .realm-spotlight { position: fixed; top: 0; left: 0; z-index: 0; width: 46vw; height: 46vw; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, #7c6cff1f 0%, #4b6bff12 38%, transparent 68%); will-change: transform; }
+
+/* ---------- HUD ---------- */
+.portfolio--director .realm-hud { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.portfolio--director .realm-hud__corner { position: absolute; width: 22px; height: 22px; border: 1px solid #7c8fce66; }
+.portfolio--director .realm-hud__corner--tl { top: 16px; left: 16px; border-right: 0; border-bottom: 0; }
+.portfolio--director .realm-hud__corner--tr { top: 16px; right: 16px; border-left: 0; border-bottom: 0; }
+.portfolio--director .realm-hud__corner--bl { bottom: 16px; left: 16px; border-right: 0; border-top: 0; }
+.portfolio--director .realm-hud__corner--br { bottom: 16px; right: 16px; border-left: 0; border-top: 0; }
+.portfolio--director .realm-hud__brand { position: absolute; top: 24px; left: 30px; display: grid; gap: 4px; font: 9px/1.5 var(--director-mono); letter-spacing: .18em; color: #dbe2ff; }
+.portfolio--director .realm-hud__brand small { font-size: 8px; color: #8d9cc7; letter-spacing: .12em; }
+.portfolio--director .realm-hud__coords { position: absolute; top: 24px; right: 30px; text-align: right; font: 8px/1.7 var(--director-mono); letter-spacing: .12em; color: #8d9cc7; }
+.portfolio--director .realm-hud__scene { position: absolute; left: 30px; bottom: 26px; display: flex; gap: 14px; align-items: center; font: 8px/1.5 var(--director-mono); letter-spacing: .16em; color: #9fb0dd; }
+.portfolio--director .realm-hud__pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--realm-accent-hot); box-shadow: 0 0 10px #a99cff; }
+.portfolio--director .realm-hud__status { position: absolute; right: 30px; bottom: 26px; text-align: right; font: 8px/1.8 var(--director-mono); letter-spacing: .14em; color: #8d9cc7; }
+.portfolio--director .realm-hud__status strong { display: block; color: #b9c8f4; font-weight: 400; }
+
+.portfolio--director .realm-nav { position: fixed; z-index: 70; right: 26px; top: 50%; transform: translateY(-50%); display: flex; gap: 14px; align-items: stretch; }
+.portfolio--director .realm-nav__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.portfolio--director .realm-nav__link { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-width: 44px; min-height: 44px; padding: 4px 0 4px 10px; text-decoration: none; color: #7584b0; transition: color .35s var(--realm-ease); }
+.portfolio--director .realm-nav__num { font: 9px var(--director-mono); letter-spacing: .08em; }
+.portfolio--director .realm-nav__label { font: 8px var(--director-mono); letter-spacing: .12em; opacity: 0; transform: translateX(6px); transition: opacity .35s var(--realm-ease), transform .35s var(--realm-ease); }
+.portfolio--director .realm-nav__link:hover, .portfolio--director .realm-nav__link:focus-visible, .portfolio--director .realm-nav__link[aria-current="true"] { color: var(--realm-ink); }
+.portfolio--director .realm-nav__link:hover .realm-nav__label, .portfolio--director .realm-nav__link:focus-visible .realm-nav__label, .portfolio--director .realm-nav__link[aria-current="true"] .realm-nav__label { opacity: 1; transform: none; }
+.portfolio--director .realm-nav__link[aria-current="true"] .realm-nav__num { color: var(--realm-accent-hot); }
+.portfolio--director .realm-nav__rail { position: relative; width: 1px; background: #2b3861; align-self: center; height: 150px; }
+.portfolio--director .realm-nav__rail span { position: absolute; inset: 0; display: block; transform-origin: top; transform: scaleY(var(--realm-progress)); background: linear-gradient(180deg, var(--realm-accent-hot), var(--realm-cyan)); }
+
+/* ---------- scene shell ---------- */
+.portfolio--director .realm-scene { position: relative; z-index: 1; padding: clamp(84px, 10vw, 150px) clamp(22px, 7vw, 110px); border-top: 1px solid var(--realm-line-soft); overflow: clip; }
+.portfolio--director .realm-scene__glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(70% 55% at var(--glow-x, 72%) 12%, var(--glow, #4531a01f), transparent 70%); }
+.portfolio--director .realm-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font: 9px/1.6 var(--director-mono); letter-spacing: .18em; color: var(--realm-accent-hot); }
+.portfolio--director .realm-kicker::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+.portfolio--director .realm-h2 { margin: 0; font: 500 clamp(42px, 6.4vw, 104px)/.96 var(--director-serif); letter-spacing: -.035em; color: var(--realm-ink); }
+.portfolio--director .realm-h2 em { font-style: italic; color: var(--realm-accent-hot); }
+.portfolio--director .realm-h3 { margin: 0; font: 500 clamp(24px, 2.6vw, 40px)/1.1 var(--director-serif); letter-spacing: -.02em; color: var(--realm-ink); }
+.portfolio--director .realm-body { margin: 0; font: 400 clamp(15px, 1.25vw, 18px)/1.85 var(--director-sans); color: var(--realm-muted); }
+.portfolio--director .realm-mono { font: 9px/1.9 var(--director-mono); letter-spacing: .13em; color: #93a3cf; text-transform: uppercase; }
+.portfolio--director .realm-rule { height: 1px; border: 0; margin: 0; background: linear-gradient(90deg, #7c6cff55, #2c3a6355 45%, transparent); }
+.portfolio--director .realm-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 26px; min-height: 48px; padding: 13px 20px; border: 1px solid var(--realm-accent); background: var(--realm-accent); color: #060814; text-decoration: none; font: 9px var(--director-mono); letter-spacing: .12em; transition: background .35s var(--realm-ease), color .35s var(--realm-ease), box-shadow .35s var(--realm-ease); }
+.portfolio--director .realm-btn:hover, .portfolio--director .realm-btn:focus-visible { background: var(--realm-accent-hot); box-shadow: 0 0 24px #7c6cff66, 0 0 2px #fff; }
+.portfolio--director .realm-btn--ghost { background: transparent; color: var(--realm-ink); border-color: #56679a; }
+.portfolio--director .realm-btn--ghost:hover, .portfolio--director .realm-btn--ghost:focus-visible { background: #7c6cff1f; border-color: var(--realm-accent-hot); box-shadow: 0 0 24px #7c6cff33; }
+.portfolio--director .realm-link { display: inline-flex; align-items: center; min-height: 44px; color: #dbe3ff; text-decoration: none; border-bottom: 1px solid #56679a; font: 9px var(--director-mono); letter-spacing: .1em; transition: color .3s, border-color .3s; }
+.portfolio--director .realm-link:hover, .portfolio--director .realm-link:focus-visible { color: #fff; border-color: var(--realm-accent-hot); text-shadow: 0 0 12px #a99cff88; }
+.portfolio--director .realm-corner-frame { position: relative; }
+.portfolio--director .realm-corner-frame::before, .portfolio--director .realm-corner-frame::after { content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none; }
+.portfolio--director .realm-corner-frame::before { top: -1px; left: -1px; border-top: 1px solid #8ea2dd; border-left: 1px solid #8ea2dd; }
+.portfolio--director .realm-corner-frame::after { right: -1px; bottom: -1px; border-right: 1px solid #8ea2dd; border-bottom: 1px solid #8ea2dd; }
+
+/* ---------- masked text ---------- */
+.portfolio--director .realm-split { display: inline; }
+.portfolio--director .realm-split__m { display: inline-block; overflow: hidden; vertical-align: top; }
+.portfolio--director .realm-split__i { display: inline-block; will-change: transform; }
+.portfolio--director .realm-split--chars .realm-split__m { margin-right: -.01em; }
+.portfolio--director .realm-split--words .realm-split__m { margin-right: .24em; }
+
+/* ---------- responsive shared ---------- */
+@media (max-width: 900px) {
+  .portfolio--director .realm-nav { right: 10px; }
+  .portfolio--director .realm-nav__label { display: none; }
+  .portfolio--director .realm-hud__coords { display: none; }
+}
+@media (max-width: 600px) {
+  .portfolio--director .realm-scene { padding-inline: 20px; }
+  .portfolio--director .realm-nav { top: auto; bottom: 14px; right: 50%; transform: translateX(50%); background: #070a18e6; border: 1px solid #2c3a63; padding: 4px 8px; }
+  .portfolio--director .realm-nav__list { display: flex; }
+  .portfolio--director .realm-nav__link { min-width: 44px; justify-content: center; padding: 0 2px; }
+  .portfolio--director .realm-nav__rail { display: none; }
+  .portfolio--director .realm-hud__status { display: none; }
+  .portfolio--director .realm-hud__scene { bottom: 80px; left: 20px; }
+  .portfolio--director .realm-spotlight { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio--director .realm-fx__shafts, .portfolio--director .realm-spotlight { display: none; }
+  .portfolio--director .realm-nav__label { transition: none; }
+}

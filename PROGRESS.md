@@ -4,3 +4,4 @@ Branch: cinematic-redesign
 Plan: content > theme/HUD > Hero > About > Projects > Skills > Personal/Contact/Credits > Chatbot > QA
 
 - Phase 0 content: done
+- Phase 2 theme/HUD/nav + Hero: done — shared realm FX, scene HUD, 01-06 nav, hero atmosphere/portrait
