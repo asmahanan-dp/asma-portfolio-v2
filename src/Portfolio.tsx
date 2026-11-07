@@ -34,9 +34,9 @@ export default function Portfolio() {
       <nav className="portfolio-nav" aria-label="Main navigation"><a href="#home" className="nav-logo">ASMA HANAN<span>THE DIRECTOR’S CUT</span></a><span className="nav-label">CREATIVE TECHNOLOGIST / INDIA</span><a href="#contact" className="nav-contact">LET’S CONNECT ↗</a></nav>
       <HeroSection />
       <AboutSection />
+      <ProjectsSection />
       <SkillsSection />
       <AIToolsSection />
-      <ProjectsSection />
       <ContactSection />
       <RealmGuide />
       <SectionDock />
