@@ -13,10 +13,10 @@
 .portfolio--director .director-personal-note li { margin-bottom: 15px; }
 .portfolio--director .director-personal-closing { font: 9px var(--director-mono); letter-spacing: .4em; color: #bcb1c5; text-align: center; margin-top: 65px; }
 .portfolio--director .director-contact { isolation: isolate; overflow: hidden; padding-bottom: 125px; }
-.portfolio--director .director-contact-film { position: absolute; inset: 0; z-index: -3; }
+.portfolio--director .director-contact-film { position: absolute; inset: 0; }
 .portfolio--director .closing-film { height: 100%; }
-.portfolio--director .closing-film .cinematic-video__surface { height: 100%; aspect-ratio: auto; }
-.portfolio--director .closing-film .cinematic-video__caption { position: absolute; left: 6%; right: 6%; bottom: 18px; color: #c8d5f2; font-size: 8px; }
+.portfolio--director .closing-film .cinematic-video__surface { position: absolute; inset: 0; z-index: -3; height: 100%; aspect-ratio: auto; }
+.portfolio--director .closing-film .cinematic-video__caption { position: absolute; z-index: 8; left: 6%; right: 6%; bottom: 18px; color: #c8d5f2; font-size: 8px; background: #080d20ed; padding: 8px 12px; }
 .portfolio--director .director-contact-grade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(0deg,#040611f2 5%,#040611bc 52%,#0406118f); pointer-events: none; }
 .portfolio--director .director-contact header { position: relative; text-align: center; }
 .portfolio--director .director-contact header .director-kicker { margin-bottom: 30px; }
@@ -45,6 +45,7 @@
 .portfolio--director .director-scene-progress { position: absolute; top: -1px; left: 0; height: 2px; width: 100%; background: #b4c6ff; transform: scaleX(var(--scene-progress,0)); transform-origin: left center; }
 .portfolio--director .director-scene-dock ol { display: flex; list-style: none; margin: 0; padding: 0; gap: 8px; }
 .portfolio--director .director-scene-dock a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 9px; color: #a8b9de; font: 8px var(--director-mono); }
+.portfolio--director .director-scene-label { white-space: nowrap; }
 .portfolio--director .director-scene-dock a[aria-current] { color: #f1f5ff; }
 .portfolio--director .director-scene-dock a > span:first-child { color: #b3c8fa; }
 .portfolio--director .director-scene-dock > button { min-height: 44px; min-width: 75px; border-left: 1px solid #3a4f77; padding-left: 15px; font: 8px var(--director-mono); color: #d5e2ff; }

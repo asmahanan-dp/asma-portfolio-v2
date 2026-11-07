@@ -1,3 +1,5 @@
+> Historical Phase 2 checkpoint. The foundation was inactive at that checkpoint; Phases 3–9 now mount it. For the current site and asset commands see [README](../README.md) and [asset handoff](cinematic-assets.md). Statements below describe Phase 2 only.
+
 # Phase 2 foundation — inactive pending Checkpoint 3
 
 The existing portfolio is intentionally unchanged. None of the new components, registry, styles or derivatives is imported by its active entry. There is no `.portfolio--director` root in the rendered site. Do not expect new moving hero footage yet.

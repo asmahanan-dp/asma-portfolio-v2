@@ -1,4 +1,4 @@
-/* Inactive foundation. Every selector requires the future post-intro root. */
+/* Shared post-intro foundation. Every selector requires the director root. */
 .portfolio--director {
   --director-ink: #04050c;
   --director-midnight: #0a0d20;

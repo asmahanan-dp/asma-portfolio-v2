@@ -8,12 +8,12 @@
   isolation: isolate;
   background: #080e20;
 }
-.portfolio--director .director-hero-film { position: absolute; inset: 0; z-index: -3; }
+.portfolio--director .director-hero-film { position: absolute; inset: 0; }
 .portfolio--director .hero-film { height: 100%; }
-.portfolio--director .hero-film .cinematic-video__surface { height: 100%; aspect-ratio: auto; }
+.portfolio--director .hero-film .cinematic-video__surface { position: absolute; inset: 0; z-index: -3; height: 100%; aspect-ratio: auto; }
 .portfolio--director .hero-film .cinematic-video__film,
 .portfolio--director .hero-film .cinematic-video__poster { object-position: 48% center; }
-.portfolio--director .hero-film .cinematic-video__caption { position: absolute; bottom: 75px; right: 6%; left: 51%; z-index: 8; color: #e0e5ff; font-size: 9px; }
+.portfolio--director .hero-film .cinematic-video__caption { position: absolute; bottom: 75px; right: 6%; left: 51%; z-index: 8; color: #e0e5ff; font-size: 9px; background: #080d20ed; padding: 8px 12px; }
 .portfolio--director .hero-film .cinematic-video__control { background: #080d20e8; }
 .portfolio--director .director-film-grade { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(90deg,#040611cf,transparent 57%,#0d072b40),linear-gradient(0deg,#040611 0%,transparent 28%,transparent 78%,#04061180); }
 .portfolio--director .hero-backdrop-name { position: absolute; top: 100px; left: 4%; right: 3%; display: flex; justify-content: space-between; gap: 30px; z-index: -1; font-family: var(--director-sans); font-size: clamp(90px,14vw,250px); line-height: 1; letter-spacing: -0.075em; font-weight: 600; color: #ced7ff44; pointer-events: none; }
@@ -34,13 +34,16 @@
 .portfolio--director .director-portrait { position: absolute; top: auto; right: 6%; bottom: 175px; width: 23%; max-width: 330px; aspect-ratio: auto; margin: 0; z-index: 2; }
 .portfolio--director .director-portrait-inner { position: relative; aspect-ratio: 4/5; overflow: hidden; box-shadow: -9px 0 30px -18px #687fff,9px 0 30px -18px #ac76ff; }
 .portfolio--director .director-portrait-inner::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px #b3bdff55; background: linear-gradient(0deg,#04061170,transparent 30%); }
+.portfolio--director .director-portrait-sweep { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(110deg,transparent 35%,#d4ddff66 50%,transparent 65%); }
 .portfolio--director .director-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .portfolio--director .director-portrait figcaption { margin-top: 12px; font: 8px var(--director-mono); letter-spacing: .15em; color: #d3daf2; }
 .portfolio--director .director-portrait.is-cutout { width: 40%; max-width: 620px; bottom: 100px; }
 .portfolio--director .is-cutout .director-portrait-inner { aspect-ratio: 4/5; box-shadow: none; overflow: visible; }
 .portfolio--director .is-cutout .director-portrait-inner::after { content: none; }
+.portfolio--director .is-cutout .director-portrait-sweep { display: none; }
 .portfolio--director .is-cutout img { object-fit: contain; filter: drop-shadow(0 0 14px #7d8cff40); }
 .portfolio--director .hero-bottom { position: absolute; bottom: 28px; left: 6%; right: 6%; margin: 0; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #a2add448; padding-top: 20px; font: 9px var(--director-mono); letter-spacing: .15em; color: #cbd2eb; }
+.portfolio--director .hero-bottom a { min-height: 44px; display: inline-flex; align-items: center; }
 @media (min-width: 1800px) {
   .portfolio--director .director-hero .hero-content { padding-top: 370px; }
 }

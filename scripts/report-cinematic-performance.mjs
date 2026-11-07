@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { gzipSync } from 'node:zlib';
+const dir='docs/checkpoints/phase-9';fs.mkdirSync(dir,{recursive:true});
+const walk=(root)=>fs.readdirSync(root,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(root,entry.name)):[path.join(root,entry.name)]);
+const bundles=walk('dist/_astro').filter(file=>/\.(js|css)$/.test(file)).map(file=>({file,bytes:fs.statSync(file).size,gzipBytes:gzipSync(fs.readFileSync(file)).length}));
+const derivatives=JSON.parse(fs.readFileSync('public/media/cinematic/manifest.json','utf8')).derivatives;
+const size=file=>fs.statSync(file).size;
+const group=files=>files.reduce((sum,file)=>sum+size(file),0);
+const measure={unit:'bytes', warning:'FILE SIZES ONLY, not browser page transfers, cache, font, timing or performance scores. Both codec variants are counted only in allDerivativeFilesBytes; a browser normally selects one.',lockedIntro:{files:['public/videos/asma-cinematic.mp4','public/videos/asma-walk.mp4','public/audio/eternal-realm.mp3'],bytes:group(['public/videos/asma-cinematic.mp4','public/videos/asma-walk.mp4','public/audio/eternal-realm.mp3'])},postIntro:{heroDesktopMp4:size('public/media/cinematic/hero-prototype-desktop.mp4'),heroDesktopWebm:size('public/media/cinematic/hero-prototype-desktop.webm'),heroMobileMp4:size('public/media/cinematic/hero-prototype-mobile.mp4'),heroMobileWebm:size('public/media/cinematic/hero-prototype-mobile.webm'),allDerivativeFilesBytes:derivatives.reduce((n,item)=>n+item.bytes,0),originalPortrait:size('public/images/asma-portrait.png'),allCompiledJsCssBytes:bundles.reduce((n,item)=>n+item.bytes,0),allCompiledJsCssGzipBytes:bundles.reduce((n,item)=>n+item.gzipBytes,0),bundles},derivatives};
+fs.writeFileSync(`${dir}/performance.json`,JSON.stringify(measure,null,2)+'\n');console.log(JSON.stringify({...measure,postIntro:{...measure.postIntro,bundles:`${bundles.length} files (see report)`},derivatives:`${derivatives.length} derivative records`},null,2));

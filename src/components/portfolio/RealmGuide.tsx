@@ -80,7 +80,7 @@ export default function RealmGuide() {
     <button ref={launcher} type="button" className="director-assistant-launcher" aria-expanded={open} aria-controls="asma-assistant" onClick={() => setOpen(value => !value)}><span aria-hidden="true">A /</span><span>{open ? "CLOSE ASSISTANT" : "ASK ASMA’S ASSISTANT"}<small>{REAL_ASSISTANT_ENABLED ? "AI + GUIDED" : "GUIDED MODE"}</small></span></button>
     {open && <>
       <button className="director-assistant-backdrop" type="button" tabIndex={-1} onClick={() => setOpen(false)} aria-label="Close assistant" />
-      <div ref={panel} id="asma-assistant" className="director-assistant-panel" role="dialog" aria-modal="true" aria-labelledby="asma-assistant-title" onKeyDown={trapFocus}>
+      <div ref={panel} id="asma-assistant" className="director-assistant-panel" role="dialog" aria-modal="true" aria-labelledby="asma-assistant-title" onKeyDown={trapFocus} data-lenis-prevent>
         <header><div><span className="director-kicker">{REAL_ASSISTANT_ENABLED ? "PORTFOLIO ASSISTANT · AI + GUIDED" : "GUIDED ASSISTANT · LOCAL"}</span><h2 id="asma-assistant-title">Ask Asma’s<br /><em>assistant.</em></h2></div><button type="button" onClick={() => setOpen(false)} aria-label="Close assistant">×</button></header>
         <p className="director-assistant-mode">{REAL_ASSISTANT_ENABLED ? "AI connection requested. Guided answers are used when unavailable; each reply is labelled." : "Answers from this portfolio. No AI service is connected."}</p>
         <div ref={log} className="director-assistant-log" role="log" aria-live="polite" aria-busy={pending}>

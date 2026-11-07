@@ -1,0 +1,25 @@
+✔ input, history roles, turn count and body bytes are bounded (10.808916ms)
+✔ development limiter caps a window and resets; production is intentionally not enabled (0.119583ms)
+✔ model output is bounded and can only navigate to known sections (0.2995ms)
+✔ provider request is grounded and capped using an injected LOCAL stub; no network (0.761209ms)
+✔ disabled client never fetches; absent or invalid endpoint falls back honestly (0.802916ms)
+✔ poster policy respects motion, data saving, small screens and known weak hardware (0.324166ms)
+✔ one visible film wins and the previous film pauses (0.181ms)
+✔ priority only applies while the film is visible and eligible (0.086791ms)
+✔ hidden tab/calm suspension pauses everything and last release cleans listeners (0.077958ms)
+✔ an old play promise cannot revive an out-of-view or released film (0.076375ms)
+✔ autoplay failure falls back to another film and supports explicit retry (0.138583ms)
+✔ the stale promise of an earlier attempt cannot pause the current attempt of the same film (0.244125ms)
+✔ all existing skills, tools and projects remain in knowledge (0.323792ms)
+✔ education does not invent an institution or graduation year (0.416459ms)
+✔ project context supports next-project follow-up and refuses missing technology claims (0.148875ms)
+✔ unknown and misleading requests cannot create claims or expose secrets (0.16625ms)
+✔ navigation actions stay within the published section allowlist (0.659625ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.850667

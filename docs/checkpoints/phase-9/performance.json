@@ -1,0 +1,236 @@
+{
+  "unit": "bytes",
+  "warning": "FILE SIZES ONLY, not browser page transfers, cache, font, timing or performance scores. Both codec variants are counted only in allDerivativeFilesBytes; a browser normally selects one.",
+  "lockedIntro": {
+    "files": [
+      "public/videos/asma-cinematic.mp4",
+      "public/videos/asma-walk.mp4",
+      "public/audio/eternal-realm.mp3"
+    ],
+    "bytes": 19440426
+  },
+  "postIntro": {
+    "heroDesktopMp4": 907548,
+    "heroDesktopWebm": 1014112,
+    "heroMobileMp4": 283954,
+    "heroMobileWebm": 318959,
+    "allDerivativeFilesBytes": 8197982,
+    "originalPortrait": 62133,
+    "allCompiledJsCssBytes": 542319,
+    "allCompiledJsCssGzipBytes": 164262,
+    "bundles": [
+      {
+        "file": "dist/_astro/RealmExperience.CQlm7-BM.js",
+        "bytes": 191800,
+        "gzipBytes": 68347
+      },
+      {
+        "file": "dist/_astro/client.BKBS0fNv.js",
+        "bytes": 212697,
+        "gzipBytes": 65734
+      },
+      {
+        "file": "dist/_astro/index.9K2sm9Zp.css",
+        "bytes": 129913,
+        "gzipBytes": 27172
+      },
+      {
+        "file": "dist/_astro/react.CvnImTBr.js",
+        "bytes": 7909,
+        "gzipBytes": 3009
+      }
+    ]
+  },
+  "derivatives": [
+    {
+      "file": "hero-prototype-desktop.mp4",
+      "original": "public/videos/asma-walk.mp4",
+      "originalSha256": "f26b27505503af862ddd8225ba7a12f319454e4636f28766e50997d9e80946db",
+      "bytes": 907548,
+      "sha256": "20f9a9f338d5a145fcb4fa93810f610bf83c32ea7ad60f8a1ff35c5ae0b417d0",
+      "width": 1280,
+      "height": 720,
+      "status": "temporary-prototype"
+    },
+    {
+      "file": "hero-prototype-desktop.webm",
+      "original": "public/videos/asma-walk.mp4",
+      "originalSha256": "f26b27505503af862ddd8225ba7a12f319454e4636f28766e50997d9e80946db",
+      "bytes": 1014112,
+      "sha256": "a906b2e795b402bdc0734656cd92593d3c135fa26844802a49bd0d7dc98b4aaf",
+      "width": 1280,
+      "height": 720,
+      "status": "temporary-prototype"
+    },
+    {
+      "file": "hero-prototype-poster.webp",
+      "original": "public/videos/asma-walk.mp4",
+      "originalSha256": "f26b27505503af862ddd8225ba7a12f319454e4636f28766e50997d9e80946db",
+      "bytes": 62024,
+      "sha256": "8de6e38358e9af94a2bac2fd8cee720231631950829615af30b558fabe2e367f",
+      "width": 1280,
+      "height": 720,
+      "status": "temporary-prototype"
+    },
+    {
+      "file": "hero-prototype-mobile.mp4",
+      "original": "public/videos/asma-walk.mp4",
+      "originalSha256": "f26b27505503af862ddd8225ba7a12f319454e4636f28766e50997d9e80946db",
+      "bytes": 283954,
+      "sha256": "e2f9bcc76ff6db7e4d03166f00c4f3ca7286f9da8a06842f29807c52733a4d97",
+      "width": 404,
+      "height": 720,
+      "status": "temporary-prototype"
+    },
+    {
+      "file": "hero-prototype-mobile.webm",
+      "original": "public/videos/asma-walk.mp4",
+      "originalSha256": "f26b27505503af862ddd8225ba7a12f319454e4636f28766e50997d9e80946db",
+      "bytes": 318959,
+      "sha256": "c7b94f9e3194344b04669adfc94f461df19cfe6fb8b25259003e228131a63579",
+      "width": 404,
+      "height": 720,
+      "status": "temporary-prototype"
+    },
+    {
+      "file": "hero-prototype-mobile-poster.webp",
+      "original": "public/videos/asma-walk.mp4",
+      "originalSha256": "f26b27505503af862ddd8225ba7a12f319454e4636f28766e50997d9e80946db",
+      "bytes": 19302,
+      "sha256": "828a3895d3b31e969150e2821db022ab90082e3800718263b9682ef71f87694c",
+      "width": 404,
+      "height": 720,
+      "status": "temporary-prototype"
+    },
+    {
+      "file": "projects/redeyes.mp4",
+      "original": "public/videos/redeyes-menspot.mp4",
+      "originalSha256": "c815ebb3eda716b5b79778b4b1e64e80cf669f5dafb89c4a85c1400e9b1fc149",
+      "bytes": 624951,
+      "sha256": "57dfa51e9555fd2ef3504eae95b8f947be873dff92fb46e7f3c1c7890c5dd545",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/redeyes.webm",
+      "original": "public/videos/redeyes-menspot.mp4",
+      "originalSha256": "c815ebb3eda716b5b79778b4b1e64e80cf669f5dafb89c4a85c1400e9b1fc149",
+      "bytes": 531282,
+      "sha256": "b662f2aeb676fdbc1051bb405c448dd57801c71e10c07347af894604b4f337aa",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/redeyes-poster.webp",
+      "original": "public/videos/redeyes-menspot.mp4",
+      "originalSha256": "c815ebb3eda716b5b79778b4b1e64e80cf669f5dafb89c4a85c1400e9b1fc149",
+      "bytes": 35540,
+      "sha256": "167b29beb4c2450287ecc0cb93924bef44dd1140ed71a035972533910bcce979",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/aether.mp4",
+      "original": "public/videos/aether.mp4",
+      "originalSha256": "550ac49939858f0e319f682f4c560410e4d994d38d080b0b6645853f9a65fabc",
+      "bytes": 566366,
+      "sha256": "c32a22c4a548492f19250f9df69b3c6c0164fce46567490d82130b85744897d2",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/aether.webm",
+      "original": "public/videos/aether.mp4",
+      "originalSha256": "550ac49939858f0e319f682f4c560410e4d994d38d080b0b6645853f9a65fabc",
+      "bytes": 557276,
+      "sha256": "71b8f338518e7a3e5c13e4c9d540cecede59f5276be00e2a99cca6dcf9ebf0e3",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/aether-poster.webp",
+      "original": "public/videos/aether.mp4",
+      "originalSha256": "550ac49939858f0e319f682f4c560410e4d994d38d080b0b6645853f9a65fabc",
+      "bytes": 66608,
+      "sha256": "1da03c17065420e1b6b4bbfaca50b1984c1a8db93cc2b98bbf49c3f19202d23c",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/domainhostly.mp4",
+      "original": "public/videos/domainhostly.mp4",
+      "originalSha256": "0d70ff25f68de99bd7c37ec591cc63868eddc6d366be3cacd486febf3e4a734d",
+      "bytes": 933265,
+      "sha256": "9557370d2e38346ff00a212fcbdce1549f80018cd612993251dea235951158d9",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/domainhostly.webm",
+      "original": "public/videos/domainhostly.mp4",
+      "originalSha256": "0d70ff25f68de99bd7c37ec591cc63868eddc6d366be3cacd486febf3e4a734d",
+      "bytes": 957086,
+      "sha256": "95e8a5e15c90dcfc662c43c552d394b573bdd8963d487582c3b7089a02146675",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/domainhostly-poster.webp",
+      "original": "public/videos/domainhostly.mp4",
+      "originalSha256": "0d70ff25f68de99bd7c37ec591cc63868eddc6d366be3cacd486febf3e4a734d",
+      "bytes": 53808,
+      "sha256": "1c00a336c8288530a833d216efbb954155922d189ed500001174f6470d6cf5e2",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/sentriva.mp4",
+      "original": "public/videos/sentriva-fieldguard.mp4",
+      "originalSha256": "72ad0a7d183d635ffdb4bd9ee0e110cacc0b924641a524c14e28efaeb6c17724",
+      "bytes": 559270,
+      "sha256": "d1892e379a5072aac71172b65c9bea47288f2dabb4bf81b5b7756f0b1c607622",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/sentriva.webm",
+      "original": "public/videos/sentriva-fieldguard.mp4",
+      "originalSha256": "72ad0a7d183d635ffdb4bd9ee0e110cacc0b924641a524c14e28efaeb6c17724",
+      "bytes": 616801,
+      "sha256": "ca225b342e94d2406811914ac1f5196d96245f93be1eadeeb79f75dd5a6229ee",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "projects/sentriva-poster.webp",
+      "original": "public/videos/sentriva-fieldguard.mp4",
+      "originalSha256": "72ad0a7d183d635ffdb4bd9ee0e110cacc0b924641a524c14e28efaeb6c17724",
+      "bytes": 61684,
+      "sha256": "0012f3bbe1282b07544394f13d8302c3834e6049d09ee15cb5676aac12894ec6",
+      "width": 1280,
+      "height": 720,
+      "status": "existing-promotional"
+    },
+    {
+      "file": "asma-personal.webp",
+      "original": "public/images/asma-portrait.png",
+      "originalSha256": "f6fe2bb476d329965ad5950de2f577e622b786ad795f1180ac3c59ecb5e5222f",
+      "bytes": 28146,
+      "sha256": "b55b9be9cb4a21a62f6c4535db9eb531645eac623ae8df8f6629a3b4bd081581",
+      "width": 900,
+      "height": 900,
+      "status": "existing-portrait-crop"
+    }
+  ]
+}

@@ -25,7 +25,8 @@
 @media (max-width: 760px) {
   .portfolio--director .director-project-heading { display: block; margin-bottom: 40px; }
   .portfolio--director .director-project-heading .director-intro { max-width: 36ch; margin-top: 24px; }
-  .portfolio--director .director-carousel-stage { grid-template-columns: 22px minmax(0,1fr) 22px; gap: 8px; }
+  .portfolio--director .director-carousel-stage { grid-template-columns: 44px minmax(0,1fr) 44px; gap: 8px; }
+  .portfolio--director .director-project-neighbor { min-height: 44px; transform: none; }
   .portfolio--director .director-project-neighbor img { aspect-ratio: 1/5; }
   .portfolio--director .director-project-neighbor span { display: none; }
   .portfolio--director .director-project-screen .cinematic-video__caption { padding-inline: 10px; gap: 5px; font-size: 7px; }

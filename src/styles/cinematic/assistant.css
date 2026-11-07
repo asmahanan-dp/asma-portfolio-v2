@@ -27,6 +27,8 @@
 .portfolio--director .director-assistant-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 600px) {
   .portfolio--director .director-assistant-launcher { right: 12px; bottom: 88px; min-height: 50px; padding: 8px 13px; }
+  /* Keep the named launcher accessible without covering mobile body copy. */
+  .portfolio--director .director-assistant-launcher > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .portfolio--director .director-assistant-panel { right: 12px; bottom: 82px; width: calc(100vw - 24px); height: min(690px,calc(100dvh - 102px)); padding: 18px; }
   .portfolio--director .director-assistant-panel input { font-size: 16px; }
   .portfolio--director .director-assistant-panel h2 { font-size: 32px; }

@@ -1,0 +1,13 @@
+Native FFmpeg decode of all prepared video derivatives (not a browser playback test).
+hero-prototype-desktop.mp4: exit 0; no decode errors
+hero-prototype-desktop.webm: exit 0; no decode errors
+hero-prototype-mobile.mp4: exit 0; no decode errors
+hero-prototype-mobile.webm: exit 0; no decode errors
+projects/redeyes.mp4: exit 0; no decode errors
+projects/redeyes.webm: exit 0; no decode errors
+projects/aether.mp4: exit 0; no decode errors
+projects/aether.webm: exit 0; no decode errors
+projects/domainhostly.mp4: exit 0; no decode errors
+projects/domainhostly.webm: exit 0; no decode errors
+projects/sentriva.mp4: exit 0; no decode errors
+projects/sentriva.webm: exit 0; no decode errors

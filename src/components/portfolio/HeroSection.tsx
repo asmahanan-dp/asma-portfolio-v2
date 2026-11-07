@@ -11,7 +11,7 @@ export default function HeroSection() {
       <div className="hero-backdrop-name" aria-hidden="true"><span>ASMA</span><span>HANAN</span></div>
       <div className="director-hero-topline"><span>01 / THE OPENING</span><span>{LOCATION.toUpperCase()} · CREATIVE TECHNOLOGIST</span></div>
       <figure className={`hero-portrait director-portrait ${PORTRAIT_MEDIA.cutout ? "is-cutout" : "is-photograph"}`}>
-        <div className="director-portrait-inner" data-hero-depth="10"><img src={PORTRAIT_MEDIA.src} alt="Asma Hanan, wearing black, with her arms folded" width="1122" height="1402" fetchPriority="high" decoding="async" /></div>
+        <div className="director-portrait-inner" data-hero-depth="10"><img src={PORTRAIT_MEDIA.src} alt="Asma Hanan, wearing black, with her arms folded" width="1122" height="1402" fetchPriority="high" decoding="async" /><span className="director-portrait-sweep" aria-hidden="true" /></div>
         <figcaption>ASMA HANAN / PORTRAIT</figcaption>
       </figure>
       <div className="hero-content">

@@ -65,7 +65,7 @@ function VideoSurface({ media, variant, priority = false, active = true, decorat
         <img className="cinematic-video__poster" src={rendition.poster} alt={decorative ? "" : media.title}
           loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />
         <video ref={videoRef} className="cinematic-video__film" muted loop playsInline preload="none" poster={rendition.poster}
-          aria-hidden={decorative || undefined} aria-label={decorative ? undefined : media.title}
+          aria-hidden={decorative || !loadWanted || undefined} aria-label={decorative ? undefined : media.title}
           onError={() => { if (loadWanted) registration.current?.fail(); }}>
           {loadWanted && rendition.sources.webm && <source src={rendition.sources.webm} type="video/webm" />}
           {loadWanted && <source src={rendition.sources.mp4} type="video/mp4" />}
