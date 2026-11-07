@@ -6,3 +6,4 @@ Plan: content > theme/HUD > Hero > About > Projects > Skills > Personal/Contact/
 - Phase 0 content: done
 - Phase 2 theme/HUD/nav + Hero: done — shared realm FX, scene HUD, 01-06 nav, hero atmosphere/portrait
 - Phase 3 About: done — editorial layout, pull-quote, real facts, pillars
+- Phase 4 Projects: done — one active film, poster neighbors, keys/swipe/thumbs, aria-live
