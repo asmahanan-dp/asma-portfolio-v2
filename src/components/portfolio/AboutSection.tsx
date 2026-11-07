@@ -1,6 +1,5 @@
-import CinematicVideo from "./CinematicVideo";
-import { HERO_MEDIA } from "../../data/cinematicMedia";
-import { EXPLORING, INTRO, PHILOSOPHY, PILLARS, STATEMENT, PORTRAIT_SRC, LOCATION } from "../../data/realmContent";
+import ArchitecturalAtmosphere from "./ArchitecturalAtmosphere";
+import { EXPLORING, INTRO, PHILOSOPHY, PILLARS, STATEMENT, LOCATION } from "../../data/realmContent";
 import "../../styles/cinematic/about.css";
 
 export default function AboutSection() {
@@ -9,8 +8,8 @@ export default function AboutSection() {
       <header className="director-section-header" data-reveal><p className="director-kicker">02 / THE PERSON BEHIND THE CODE</p><h2 className="director-heading" id="about-title">Beyond the<br /><em>code.</em></h2></header>
       <div className="director-about-grid">
         <div className="director-about-visual" data-reveal>
-          <figure className="director-about-portrait"><img src={PORTRAIT_SRC} alt="A closer portrait of Asma Hanan" width="1122" height="1402" loading="lazy" decoding="async" /><figcaption>ASMA HANAN / {LOCATION.toUpperCase()}<span>COMPUTER SCIENCE UNDERGRADUATE</span></figcaption></figure>
-          <div className="director-about-film"><CinematicVideo media={HERO_MEDIA} /><span className="director-film-note">A CREATIVE FILM STUDY</span></div>
+          <figure className="director-about-study"><ArchitecturalAtmosphere className="director-about-study-plate" /><figcaption>ASMA HANAN / {LOCATION.toUpperCase()}<span>COMPUTER SCIENCE UNDERGRADUATE</span></figcaption></figure>
+          <span className="director-about-study-word" aria-hidden="true">Beyond<br />the code.</span>
         </div>
         <div className="director-about-copy">
           <p className="director-kicker" data-reveal>CREATIVITY MEETS TECHNOLOGY.</p>

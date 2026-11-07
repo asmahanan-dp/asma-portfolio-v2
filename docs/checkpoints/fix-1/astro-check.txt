@@ -1,0 +1,10 @@
+13:02:03 [WARN] [vite] warning: `esbuild` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `oxc` instead.
+13:02:03 [WARN] [vite] warning: `optimizeDeps.esbuildOptions` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `optimizeDeps.rolldownOptions` instead.
+13:02:03 [WARN] [vite] You or a plugin you are using have set `optimizeDeps.esbuildOptions` but this option is now deprecated. Vite now uses Rolldown to optimize the dependencies. Please use `optimizeDeps.rolldownOptions` instead.
+13:02:03 [types] Generated 18ms
+13:02:03 [check] Getting diagnostics for Astro files in /Users/asmahanan/asma-portfolio...
+Result (70 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+

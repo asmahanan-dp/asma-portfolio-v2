@@ -1,11 +1,13 @@
-/** Inactive registry: activate each scene only in its separately approved phase. */
+import { HERO_MEDIA } from "./cinematicMedia.ts";
+
+/** Mounted scene registry; independent hero footage is optional. */
 export const CINEMATIC_SCENES = [
-  { id: "home", number: "01", label: "Opening", mediaId: "hero-prototype" },
-  { id: "about", number: "02", label: "About", mediaId: "hero-prototype" },
+  { id: "home", number: "01", label: "Opening", mediaId: HERO_MEDIA?.id ?? null },
+  { id: "about", number: "02", label: "About", mediaId: null },
   { id: "projects", number: "03", label: "Projects", mediaId: null },
   { id: "skills", number: "04", label: "Skills & AI Tools", mediaId: null },
   { id: "personal", number: "05", label: "Personal", mediaId: null },
-  { id: "contact", number: "06", label: "Contact", mediaId: "hero-prototype" },
+  { id: "contact", number: "06", label: "Contact", mediaId: HERO_MEDIA?.id ?? null },
 ] as const;
 
 export type CinematicSceneId = typeof CINEMATIC_SCENES[number]["id"];

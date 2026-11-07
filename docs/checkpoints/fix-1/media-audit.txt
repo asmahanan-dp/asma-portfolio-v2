@@ -1,0 +1,22 @@
+Intro-derived refs in production dist (locked intro is expected):
+   3 dist/_astro/RealmExperience.Dq3chkmp.js
+   3 dist/index.html
+  25 dist/media/cinematic/manifest.json
+
+Portfolio data/component refs outside the locked intro, the unused RealmAmbience and the unused realmContent constant:
+none
+
+Project-film paths still present in the portfolio bundle:
+poster:`${Vc}/projects/${e.id}-poster.webp`
+sources:{mp4:`${Vc}/projects/${e.id}.mp4`,webm:`${Vc}/projects/${e.id}.webm`}
+
+Project posters present in dist/media/cinematic/manifest.json:
+/media/cinematic/projects/aether-poster.webp
+/media/cinematic/projects/domainhostly-poster.webp
+/media/cinematic/projects/redeyes-poster.webp
+/media/cinematic/projects/sentriva-poster.webp
+
+Portrait files referenced in the portfolio bundle:
+/images/asma-portrait.png (Hero and Contact only)
+
+No browser automation is installed, so visual/layout verification was not performed.

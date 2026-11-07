@@ -1,0 +1,13 @@
+ M scripts/adopt-cinematic-assets.mjs
+ M src/components/portfolio/AboutSection.tsx
+ M src/components/portfolio/CinematicVideo.tsx
+ M src/components/portfolio/ContactSection.tsx
+ M src/components/portfolio/DisciplineExplorer.tsx
+ M src/components/portfolio/HeroSection.tsx
+ M src/components/portfolio/PersonalSection.tsx
+ M src/data/cinematicMedia.ts
+ M src/data/cinematicScenes.ts
+?? docs/checkpoints/fix-1/
+?? scripts/check-portfolio-media.test.mjs
+?? src/components/portfolio/ArchitecturalAtmosphere.tsx
+?? src/styles/cinematic/architecture.css

@@ -57,10 +57,10 @@ function VideoSurface({ media, variant, priority = false, active = true, decorat
     if (playing) { registration.current?.update({ eligible: false }); setPaused(true); }
     else { setPaused(false); setFailed(false); registration.current?.update({ ratio, eligible: loadWanted, active }); registration.current?.retry(); }
   };
-  const label = media.status === "temporary-prototype" ? "TEMPORARY FILM · FINAL FOOTAGE PENDING" : media.status === "existing-promotional" ? "PROMOTIONAL / CONCEPT FILM" : "CINEMATIC ENVIRONMENT";
+  const label = media.status === "existing-promotional" ? "PROMOTIONAL / CONCEPT FILM" : "CINEMATIC ENVIRONMENT";
   return (
     <figure ref={figureRef} className={`cinematic-video ${className}`} style={{ "--cinematic-aspect": rendition.aspectRatio } as CSSProperties}
-      data-playing={playing} data-prototype={media.status === "temporary-prototype"} aria-label={media.title}>
+      data-playing={playing} aria-label={media.title}>
       <div className="cinematic-video__surface" aria-busy={loadWanted && !playing && !paused && !failed}>
         <img className="cinematic-video__poster" src={rendition.poster} alt={decorative ? "" : media.title}
           loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />

@@ -1,0 +1,21 @@
+Command: node scripts/verify-cinematic-foundation.mjs
+PASS: 12 locked files match approved Phase 2.5 checksums and Git diff against 17f56cd is empty.
+PASS: all original public assets remain unchanged.
+PASS: all new cinematic CSS is scoped under .portfolio--director.
+PASS: 19 prepared derivative hashes and their originals match.
+PASS: Phase 1 skip-control removal remains intact.
+
+Command: fix-1 locked-before hashes
+OK   src/components/CinematicIntro.tsx
+OK   src/components/CinematicIntro.css
+OK   src/entry.css
+OK   src/RealmExperience.tsx
+OK   src/pages/index.astro
+OK   src/index.css
+OK   src/App.css
+OK   src/portfolio.css
+OK   src/realm.css
+OK   public/videos/asma-cinematic.mp4
+OK   public/videos/asma-walk.mp4
+OK   public/audio/eternal-realm.mp3
+PASS: all 12 files unchanged

@@ -37,7 +37,7 @@ if (fs.existsSync(source)) {
   const dimensions = probe.stderr.match(/Video:.*?\b(\d{2,5})x(\d{2,5})\b/);
   if (!dimensions) throw new Error('Cannot read supplied hero dimensions');
   const sourceWidth = Number(dimensions[1]), sourceHeight = Number(dimensions[2]);
-  if (sourceWidth < sourceHeight) throw new Error('Supply landscape final footage; prototype remains active.');
+  if (sourceWidth < sourceHeight) throw new Error('Supply landscape final footage; CSS atmosphere remains active.');
   const width = Math.floor(Math.min(1920,sourceWidth)/2)*2;
   const height = Math.floor(width*9/16/2)*2;
   for (const [stem,w,h] of [['hero-desktop',width,height],['hero-mobile',404,720]]) {
@@ -48,8 +48,8 @@ if (fs.existsSync(source)) {
     }
     encode(stem === 'hero-desktop' ? 'hero-poster.webp' : 'hero-mobile-poster.webp',['-ss','1','-i',source,'-vf',filter.replace(',fps=24',''),'-frames:v','1','-c:v','libwebp','-quality','82'],w,h);
   }
-  if (!dry) media=media.replace('export const HERO_MEDIA = HERO_PROTOTYPE;', 'export const HERO_MEDIA = FINAL_HERO;');
-} else process.stdout.write(`PENDING: ${source} — labelled temporary footage remains active.\n`);
+  if (!dry) media=media.replace('export const HERO_MEDIA: CinematicMedia | null = null;', 'export const HERO_MEDIA: CinematicMedia | null = FINAL_HERO;');
+} else process.stdout.write(`PENDING: ${source} — CSS atmosphere remains active.\n`);
 if (fs.existsSync(cutout)) {
   const analysis=run(['-hide_banner','-i',cutout,'-vf','alphaextract,signalstats,metadata=print','-frames:v','1','-f','null','-']);
   const alphaMin=analysis.match(/lavfi.signalstats.YMIN=(\d+)/);

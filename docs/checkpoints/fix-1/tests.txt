@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: input, history roles, turn count and body bytes are bounded
+ok 1 - input, history roles, turn count and body bytes are bounded
+  ---
+  duration_ms: 11.106667
+  type: 'test'
+  ...
+# Subtest: development limiter caps a window and resets; production is intentionally not enabled
+ok 2 - development limiter caps a window and resets; production is intentionally not enabled
+  ---
+  duration_ms: 0.09825
+  type: 'test'
+  ...
+# Subtest: model output is bounded and can only navigate to known sections
+ok 3 - model output is bounded and can only navigate to known sections
+  ---
+  duration_ms: 0.292834
+  type: 'test'
+  ...
+# Subtest: provider request is grounded and capped using an injected LOCAL stub; no network
+ok 4 - provider request is grounded and capped using an injected LOCAL stub; no network
+  ---
+  duration_ms: 0.697208
+  type: 'test'
+  ...
+# Subtest: disabled client never fetches; absent or invalid endpoint falls back honestly
+ok 5 - disabled client never fetches; absent or invalid endpoint falls back honestly
+  ---
+  duration_ms: 0.788
+  type: 'test'
+  ...
+# Subtest: poster policy respects motion, data saving, small screens and known weak hardware
+ok 6 - poster policy respects motion, data saving, small screens and known weak hardware
+  ---
+  duration_ms: 0.326667
+  type: 'test'
+  ...
+# Subtest: one visible film wins and the previous film pauses
+ok 7 - one visible film wins and the previous film pauses
+  ---
+  duration_ms: 0.187959
+  type: 'test'
+  ...
+# Subtest: priority only applies while the film is visible and eligible
+ok 8 - priority only applies while the film is visible and eligible
+  ---
+  duration_ms: 0.107708
+  type: 'test'
+  ...
+# Subtest: hidden tab/calm suspension pauses everything and last release cleans listeners
+ok 9 - hidden tab/calm suspension pauses everything and last release cleans listeners
+  ---
+  duration_ms: 0.0785
+  type: 'test'
+  ...
+# Subtest: an old play promise cannot revive an out-of-view or released film
+ok 10 - an old play promise cannot revive an out-of-view or released film
+  ---
+  duration_ms: 0.076375
+  type: 'test'
+  ...
+# Subtest: autoplay failure falls back to another film and supports explicit retry
+ok 11 - autoplay failure falls back to another film and supports explicit retry
+  ---
+  duration_ms: 0.133208
+  type: 'test'
+  ...
+# Subtest: the stale promise of an earlier attempt cannot pause the current attempt of the same film
+ok 12 - the stale promise of an earlier attempt cannot pause the current attempt of the same film
+  ---
+  duration_ms: 0.069042
+  type: 'test'
+  ...
+# Subtest: all existing skills, tools and projects remain in knowledge
+ok 13 - all existing skills, tools and projects remain in knowledge
+  ---
+  duration_ms: 0.346125
+  type: 'test'
+  ...
+# Subtest: education does not invent an institution or graduation year
+ok 14 - education does not invent an institution or graduation year
+  ---
+  duration_ms: 0.43775
+  type: 'test'
+  ...
+# Subtest: project context supports next-project follow-up and refuses missing technology claims
+ok 15 - project context supports next-project follow-up and refuses missing technology claims
+  ---
+  duration_ms: 0.161209
+  type: 'test'
+  ...
+# Subtest: unknown and misleading requests cannot create claims or expose secrets
+ok 16 - unknown and misleading requests cannot create claims or expose secrets
+  ---
+  duration_ms: 0.179667
+  type: 'test'
+  ...
+# Subtest: navigation actions stay within the published section allowlist
+ok 17 - navigation actions stay within the published section allowlist
+  ---
+  duration_ms: 0.533084
+  type: 'test'
+  ...
+# Subtest: active media registry has no intro fallback, even when independent hero footage is missing
+ok 18 - active media registry has no intro fallback, even when independent hero footage is missing
+  ---
+  duration_ms: 0.429917
+  type: 'test'
+  ...
+# Subtest: About and Personal cannot render portrait copies or a creative-film passage
+ok 19 - About and Personal cannot render portrait copies or a creative-film passage
+  ---
+  duration_ms: 0.218292
+  type: 'test'
+  ...
+# Subtest: isolated compiled portfolio graph contains no intro media/audio or removed portrait crop
+ok 20 - isolated compiled portfolio graph contains no intro media/audio or removed portrait crop
+  ---
+  duration_ms: 48.766417
+  type: 'test'
+  ...
+# Subtest: portfolio player stays muted, and intro cleanup remains present in locked source
+ok 21 - portfolio player stays muted, and intro cleanup remains present in locked source
+  ---
+  duration_ms: 0.316
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 153.898417

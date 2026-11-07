@@ -1,12 +1,13 @@
 import { Chars } from "./TextParts";
 import CinematicVideo from "./CinematicVideo";
+import ArchitecturalAtmosphere from "./ArchitecturalAtmosphere";
 import { HERO_MEDIA, PORTRAIT_MEDIA } from "../../data/cinematicMedia";
 import { LOCATION, ROLE_LINES, STATEMENT, TAGLINE } from "../../data/realmContent";
 
 export default function HeroSection() {
   return (
     <section className="hero-section director-hero" id="home" aria-labelledby="hero-name" data-scene="01">
-      <div className="director-hero-film"><CinematicVideo media={HERO_MEDIA} priority className="hero-film" /></div>
+      <div className="director-hero-film">{HERO_MEDIA ? <CinematicVideo media={HERO_MEDIA} priority className="hero-film" /> : <ArchitecturalAtmosphere />}</div>
       <div className="director-film-grade" aria-hidden="true" />
       <div className="hero-backdrop-name" aria-hidden="true"><span>ASMA</span><span>HANAN</span></div>
       <div className="director-hero-topline"><span>01 / THE OPENING</span><span>{LOCATION.toUpperCase()} · CREATIVE TECHNOLOGIST</span></div>
