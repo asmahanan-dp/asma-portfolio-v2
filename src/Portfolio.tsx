@@ -8,6 +8,7 @@ import { profile } from "./data/portfolio-content";
 import RealmFx from "./components/realm/RealmFx";
 import SceneHud from "./components/realm/SceneHud";
 import RealmHero from "./components/realm/RealmHero";
+import RealmAbout from "./components/realm/RealmAbout";
 
 /** The locked intro mounts this tree only after its existing onComplete. */
 export default function Portfolio() {
@@ -25,6 +26,7 @@ export default function Portfolio() {
       <RealmFx />
       <SceneHud />
       <RealmHero />
+      <RealmAbout />
     </main>
   );
 }
