@@ -1,0 +1,386 @@
+/* Phase 2: scoped to the post-intro backdrop and hero. No intro selectors. */
+.portfolio .cinema-backdrop {
+  background: #04050c;
+  transition: none;
+}
+
+.cinema-backdrop-plane {
+  position: absolute;
+  inset: 0 0 0 48%;
+  background: #070a17;
+  clip-path: polygon(58% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.cinema-backdrop-rule {
+  position: absolute;
+  inset: 0 8% 0 auto;
+  width: 1px;
+  background: #191e35;
+  opacity: 0.4;
+}
+
+.portfolio .cinema-hero {
+  --cinema-white: #f0f0f6;
+  --cinema-muted: #a8adc3;
+  --cinema-blue: #b3bdff;
+  position: relative;
+  display: block;
+  min-height: max(900px, 100svh);
+  padding: clamp(240px, 20vw, 340px) 6% 150px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #04050c;
+  color: var(--cinema-white);
+}
+
+.cinema-hero .cinema-hero-set {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.cinema-hero .cinema-set-plane {
+  position: absolute;
+  inset: 6% 0 0 44%;
+  background: #0a0d20;
+  clip-path: polygon(44% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.cinema-hero .cinema-set-rule {
+  position: absolute;
+  top: 17%;
+  bottom: 8%;
+  right: 4%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, #4b52a6 25%, #7550b0 75%, transparent);
+  transform: skewY(-18deg);
+}
+
+.cinema-hero .hero-backdrop-name {
+  position: absolute;
+  top: 105px;
+  left: 5.3%;
+  z-index: -1;
+  width: 90%;
+  white-space: nowrap;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: clamp(96px, 13.2vw, 238px);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.075em;
+  color: #242942;
+  user-select: none;
+  pointer-events: none;
+}
+
+.cinema-hero .cinema-edition {
+  position: absolute;
+  top: 110px;
+  right: 6%;
+  writing-mode: vertical-rl;
+  font-family: var(--realm-mono);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: #9099c3;
+}
+
+.cinema-hero .hero-content {
+  position: relative;
+  z-index: 4;
+  width: 46%;
+  max-width: 650px;
+  padding: 0;
+}
+
+.cinema-hero .hero-eyebrow {
+  margin: 0 0 25px;
+  gap: 13px;
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: 0.21em;
+  color: var(--cinema-muted);
+}
+
+.cinema-hero .hero-eyebrow::before {
+  flex: 0 0 26px;
+  background: #8a91bd;
+}
+
+.cinema-hero .hero-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(84px, 8.6vw, 152px);
+  font-weight: 500;
+  line-height: 0.77;
+  letter-spacing: -0.055em;
+  filter: none;
+}
+
+.cinema-hero .hero-line {
+  padding: 0.06em 0.12em 0.16em 0;
+}
+
+.cinema-hero .cinema-name-accent {
+  margin-top: -0.02em;
+  font-style: italic;
+}
+
+.cinema-hero .hero-title .char {
+  background: none;
+  color: var(--cinema-white);
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+
+.cinema-hero .cinema-name-accent .char {
+  color: var(--cinema-blue);
+}
+
+.cinema-hero .hero-tagline {
+  margin-top: 22px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.28em;
+  color: #d8daea;
+  text-shadow: none;
+}
+
+.cinema-hero .hero-description {
+  max-width: 40ch;
+  margin-top: 19px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--cinema-muted);
+}
+
+.cinema-hero .hero-role-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 15px;
+  max-width: 390px;
+  margin-top: 25px;
+}
+
+.cinema-hero .hero-role {
+  padding: 0;
+  border: 0;
+  font-family: var(--realm-mono);
+  font-size: 8px;
+  line-height: 1.8;
+  letter-spacing: 0.09em;
+  color: #a9b0cd;
+}
+
+.cinema-hero .hero-role:last-child {
+  flex-basis: 100%;
+}
+
+.cinema-hero .hero-cta-wrap {
+  margin-top: 30px;
+  gap: 22px;
+}
+
+.cinema-hero .hero-cta {
+  justify-content: space-between;
+  gap: 30px;
+  margin: 0;
+  padding: 17px 21px;
+  border: 1px solid #a4aff4;
+  border-radius: 0;
+  background: #b3bdff;
+  color: #080c20;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.cinema-hero .hero-cta:hover {
+  background: #d6dcff;
+  border-color: #d6dcff;
+}
+
+.cinema-hero .hero-cta span,
+.cinema-hero .scroll-hint {
+  animation: none;
+}
+
+.cinema-hero .hero-cta-secondary {
+  padding: 14px 0;
+  color: #d2d6eb;
+  border-bottom-color: #444b6c;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.cinema-hero .hero-cta-secondary:hover {
+  border-bottom-color: #b3bdff;
+  color: #fff;
+}
+
+.cinema-hero a:focus-visible {
+  outline: 2px solid #c3caff;
+  outline-offset: 6px;
+}
+
+.cinema-hero .hero-portrait {
+  position: absolute;
+  inset: auto 6% 126px auto;
+  z-index: 2;
+  width: 41%;
+  max-width: 620px;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  isolation: isolate;
+}
+
+.cinema-hero .portrait-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+  background: #0a0d1b;
+  clip-path: none;
+  box-shadow: none;
+}
+
+.cinema-hero .portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: inset 1px 0 0 #a6b8ff70, inset -1px 0 0 #b58aff70;
+  /* Static light at the edges. The central face stays clear and unfiltered. */
+  background: linear-gradient(90deg, #344dbe38, transparent 16%, transparent 86%, #6a32b43b),
+    linear-gradient(0deg, #04050c 0%, #04050c00 19%);
+}
+
+.cinema-hero .portrait-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: none;
+  opacity: 1;
+}
+
+.cinema-hero .cinema-portrait-light {
+  position: absolute;
+  inset: 9% -13px 4% -13px;
+  z-index: -1;
+  background: linear-gradient(90deg, #3c5bba, #10162c 16%, #111024 85%, #8053b8);
+  filter: blur(14px);
+  opacity: 0.48;
+}
+
+.cinema-hero .cinema-portrait-offset {
+  position: absolute;
+  inset: -18px -18px 28px 28px;
+  z-index: -1;
+  border-top: 1px solid #6c65a9;
+  border-right: 1px solid #6c65a9;
+}
+
+.cinema-hero .cinema-portrait-caption {
+  position: absolute;
+  top: calc(100% + 15px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--realm-mono);
+  font-size: 8px;
+  line-height: 1.7;
+  letter-spacing: 0.12em;
+  color: #a7adca;
+}
+
+.cinema-hero .cinema-portrait-note {
+  position: absolute;
+  top: 42%;
+  right: -38px;
+  writing-mode: vertical-rl;
+  font-family: var(--realm-mono);
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  color: #a9a4cf;
+}
+
+.cinema-hero .hero-bottom {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 36px;
+  z-index: 4;
+  gap: 20px;
+  margin: 0;
+  padding-top: 20px;
+  border-color: #262b42;
+  font-size: 8px;
+  line-height: 1.8;
+  letter-spacing: 0.13em;
+  color: #9fa6c3;
+}
+
+.cinema-hero .scroll-hint {
+  display: inline-flex;
+  gap: 18px;
+  color: #c8cde5;
+}
+
+@media (min-width: 1800px) {
+  .portfolio .cinema-hero { padding-left: max(6%, calc((100% - 1600px) / 2)); }
+  .cinema-hero .hero-portrait { right: max(6%, calc((100% - 1600px) / 2)); }
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .portfolio .cinema-hero { min-height: 880px; padding-top: 220px; }
+  .cinema-hero .hero-content { width: 48%; }
+  .cinema-hero .hero-title { font-size: clamp(80px, 9.6vw, 108px); }
+  .cinema-hero .hero-portrait { bottom: 165px; width: 40%; }
+  .cinema-hero .cinema-portrait-caption { flex-direction: column; gap: 3px; }
+  .cinema-hero .hero-eyebrow { font-size: 8px; letter-spacing: 0.1em; }
+  .cinema-hero .hero-role-stack { gap: 6px; }
+  .cinema-hero .hero-role { flex-basis: 100%; }
+}
+
+@media (max-width: 760px) {
+  .portfolio .cinema-hero {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 150px 7% 32px;
+  }
+  .cinema-hero .hero-backdrop-name { top: 105px; left: 6%; font-size: 13.2vw; }
+  .cinema-hero .cinema-edition { display: none; }
+  .cinema-hero .hero-content { width: 100%; max-width: 560px; padding: 0; }
+  .cinema-hero .hero-eyebrow { margin-bottom: 24px; margin-top: 27px; font-size: 8px; letter-spacing: 0.12em; }
+  .cinema-hero .hero-title { font-size: clamp(82px, 19vw, 130px); line-height: 0.78; }
+  .cinema-hero .hero-line { display: inline-block; }
+  .cinema-hero .cinema-name-accent { display: block; }
+  .cinema-hero .hero-tagline { margin-top: 18px; font-size: 9px; letter-spacing: 0.2em; }
+  .cinema-hero .hero-description { font-size: 13px; max-width: 42ch; margin-top: 16px; }
+  .cinema-hero .hero-role-stack { margin-top: 20px; gap: 5px 12px; }
+  .cinema-hero .hero-role { font-size: 7px; }
+  .cinema-hero .hero-cta-wrap { margin-top: 24px; gap: 20px; }
+  .cinema-hero .hero-cta { padding: 16px; gap: 20px; font-size: 8px; }
+  .cinema-hero .hero-cta-secondary { font-size: 8px; }
+  .cinema-hero .hero-portrait { position: relative; inset: auto; width: 100%; max-width: 480px; margin: 60px auto 70px; }
+  .cinema-hero .cinema-portrait-offset { inset: -12px -12px 24px 24px; }
+  .cinema-hero .cinema-portrait-caption { font-size: 7px; letter-spacing: 0.05em; }
+  .cinema-hero .cinema-portrait-note { right: -20px; font-size: 7px; }
+  .cinema-hero .hero-bottom { position: relative; inset: auto; width: 100%; padding-top: 17px; gap: 12px; font-size: 7px; }
+  .cinema-hero .hero-bottom > span { max-width: 23ch; }
+  .cinema-hero .scroll-hint { gap: 10px; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-hero .hero-cta,
+  .cinema-hero .hero-cta-secondary { transition: none; }
+}
