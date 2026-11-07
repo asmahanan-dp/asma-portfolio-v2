@@ -181,6 +181,16 @@
       "width": 1280,
       "height": 720,
       "status": "existing-promotional"
+    },
+    {
+      "file": "asma-personal.webp",
+      "original": "public/images/asma-portrait.png",
+      "originalSha256": "f6fe2bb476d329965ad5950de2f577e622b786ad795f1180ac3c59ecb5e5222f",
+      "bytes": 28146,
+      "sha256": "b55b9be9cb4a21a62f6c4535db9eb531645eac623ae8df8f6629a3b4bd081581",
+      "width": 900,
+      "height": 900,
+      "status": "existing-portrait-crop"
     }
   ],
   "commands": [

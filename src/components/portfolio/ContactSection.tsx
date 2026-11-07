@@ -1,195 +1,30 @@
-import { useEffect, useState } from "react";
-import { Lines } from "./TextParts";
+import { useEffect, useRef, useState } from "react";
+import CinematicVideo from "./CinematicVideo";
+import { HERO_MEDIA } from "../../data/cinematicMedia";
 import { CONTACT } from "../../data/portfolioData";
-import { CONTACT_COPY, LOCATION } from "../../data/realmContent";
-
-const CREDIT_WORDS = [
-  "ASMA HANAN",
-  "CREATIVE TECHNOLOGIST",
-  "AI EXPLORER",
-  "COMPUTER SCIENCE STUDENT",
-  "DREAM",
-  "DEVELOP",
-  "DESIGN",
+import { CONTACT_COPY, LOCATION, PORTRAIT_SRC, ROLE } from "../../data/realmContent";
+import "../../styles/cinematic/personal-contact.css";
+const CHANNELS = [
+  { label: "EMAIL", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  { label: "GITHUB", value: CONTACT.githubLabel, href: CONTACT.github, copy: CONTACT.github },
+  { label: "PHONE", value: CONTACT.phone, href: CONTACT.phoneHref },
+  { label: "LOCATION", value: LOCATION },
 ];
-
-type Reel = {
-  label: string;
-  value: string;
-  href?: string;
-  copy: string;
-};
-
-const REELS: Reel[] = [
-  {
-    label: "GITHUB",
-    value: CONTACT.githubLabel,
-    href: CONTACT.github,
-    copy: CONTACT.github,
-  },
-  {
-    label: "EMAIL",
-    value: CONTACT.email,
-    href: `mailto:${CONTACT.email}`,
-    copy: CONTACT.email,
-  },
-  {
-    label: "PHONE",
-    value: CONTACT.phone,
-    href: CONTACT.phoneHref,
-    copy: CONTACT.phone,
-  },
-  {
-    label: "LOCATION",
-    value: LOCATION,
-    copy: LOCATION,
-  },
-];
-
-async function writeClipboard(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const field = document.createElement("textarea");
-    field.value = text;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.opacity = "0";
-    document.body.appendChild(field);
-    field.select();
-    const copied = document.execCommand("copy");
-    field.remove();
-    return copied;
-  }
-}
 
 export default function ContactSection() {
-  const [copied, setCopied] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(null), 1900);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const onCopy = async (label: string, value: string) => {
-    const done = await writeClipboard(value);
-    if (done) setCopied(`${label} COPIED`);
+  const [feedback, setFeedback] = useState("");
+  const [manual, setManual] = useState("");
+  const field = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (manual) { field.current?.focus(); field.current?.select(); } }, [manual]);
+  const copy = async (label: string, value: string) => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(value);
+      setManual(""); setFeedback(`${label} copied.`);
+    } catch {
+      // Honest manual fallback: do not depend on deprecated execCommand.
+      setManual(value); setFeedback(`Automatic copy is unavailable. Select and copy the ${label.toLowerCase()} below.`);
+    }
   };
-
-  return (
-    <footer className="contact-section" id="contact">
-      <p className="section-label reveal">05 / CONTACT</p>
-      <p className="ap-tools-kicker reveal">PALACE / I · THE CLAPPERBOARD</p>
-
-      <h2 className="split-heading">
-        <Lines
-          lines={[
-            { text: "LET’S CREATE" },
-            { text: "SOMETHING EXTRAORDINARY.", accent: true },
-          ]}
-        />
-      </h2>
-
-      <div className="clapper-wrap">
-        <div className="clapper reveal" aria-label="Contact clapperboard">
-          <div className="clapper-arm">
-            <span className="clapper-arm-label">TAKE 01 · CONTACT</span>
-          </div>
-
-          <div className="clapper-body">
-            <div className="clapper-stripes" aria-hidden="true" />
-
-            <div className="slate-lines">
-              <p>
-                <span>PRODUCTION</span>
-                <strong>ASMA HANAN</strong>
-              </p>
-              <p>
-                <span>SCENE</span>
-                <strong>CONTACT</strong>
-              </p>
-              <p>
-                <span>TAKE</span>
-                <strong>01</strong>
-              </p>
-              <p>
-                <span>SHOT</span>
-                <strong>THE NEXT IDEA</strong>
-              </p>
-            </div>
-
-            <div className="clapper-bottom">
-              <span className="slate-status">REEL OPEN / LOCAL TIME {new Date().getFullYear()}</span>
-              <a href={`mailto:${CONTACT.email}`} className="action-button magnetic">
-                SLATE A PROJECT ↗
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="contact-copy reveal">
-          {CONTACT_COPY.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-          <a href={`mailto:${CONTACT.email}`} className="contact-connect magnetic">
-            LET’S CONNECT ↗
-          </a>
-        </div>
-      </div>
-
-      <div className="contact-reels reveal" aria-label="Direct contact channels">
-        {REELS.map((reel) => (
-          <div className="contact-reel" key={reel.label}>
-            <span>{reel.label}</span>
-            {reel.href ? (
-              <a href={reel.href} target={reel.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
-                {reel.value}
-              </a>
-            ) : (
-              <p>{reel.value}</p>
-            )}
-            <button
-              type="button"
-              className="copy-button"
-              onClick={() => onCopy(reel.label, reel.copy)}
-            >
-              COPY {reel.label}
-            </button>
-          </div>
-        ))}
-      </div>
-
-      <div className="contact-actions reveal">
-        <a href={`mailto:${CONTACT.email}`} className="contact-link magnetic">
-          START A CONVERSATION ↗
-        </a>
-        <button type="button" className="back-to-top magnetic" data-scroll-top>
-          BACK TO TOP ↑
-        </button>
-      </div>
-
-      <div className="end-credits" aria-hidden="true">
-        <div className="credits-track">
-          {[0, 1].map((group) => (
-            <div className="credits-group" key={group}>
-              {CREDIT_WORDS.map((word) => (
-                <span key={`${group}-${word}`}>{word}</span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="footer-bottom">
-        <span>ASMA HANAN © {new Date().getFullYear()}</span>
-        <span>MADE WITH INTENTION.</span>
-      </div>
-
-      <div className={`copy-toast${copied ? " is-visible" : ""}`} role="status" aria-live="polite">
-        {copied ?? ""}
-      </div>
-    </footer>
-  );
+  return <><section className="contact-section director-contact" id="contact" aria-labelledby="contact-title" data-scene="06"><div className="director-contact-film"><CinematicVideo media={HERO_MEDIA} className="closing-film" /></div><div className="director-contact-grade" aria-hidden="true" /><header data-reveal><p className="director-kicker">06 / THE NEXT CHAPTER</p><h2 className="director-heading" id="contact-title">Let’s create<br />something<br /><em>extraordinary.</em></h2></header><div className="director-contact-composition"><div className="director-contact-copy" data-reveal>{CONTACT_COPY.map(line => <p key={line}>{line}</p>)}<a className="director-action" href={`mailto:${CONTACT.email}`}>START A CONVERSATION ↗</a></div><figure className="director-contact-portrait" data-reveal><img src={PORTRAIT_SRC} alt="Portrait of Asma Hanan" width="1122" height="1402" loading="lazy" decoding="async" /><figcaption><span>ASMA HANAN / {LOCATION.toUpperCase()}</span><span>{ROLE}</span></figcaption></figure></div><div className="director-contact-channels">{CHANNELS.map(channel => <div className="director-contact-channel" key={channel.label}><span>{channel.label}</span>{channel.href ? <a href={channel.href} target={channel.href.startsWith("https") ? "_blank" : undefined} rel={channel.href.startsWith("https") ? "noopener noreferrer" : undefined}>{channel.value}</a> : <p>{channel.value}</p>}<button type="button" onClick={() => void copy(channel.label, channel.copy ?? channel.value)} aria-label={`Copy ${channel.label.toLowerCase()}`}>COPY ↗</button></div>)}</div><div className="director-copy-feedback"><p role="status" aria-live="polite">{feedback}</p>{manual && <label>Select and copy<input ref={field} readOnly value={manual} onFocus={event => event.currentTarget.select()} /></label>}</div></section><footer className="director-credits"><p className="director-kicker">THE CLOSING CREDITS</p><p className="director-credits-name">ASMA HANAN</p><div><span>BUILT WITH ASTRO · REACT · TYPESCRIPT · GSAP · LENIS</span><span>THANK YOU FOR WATCHING.</span><a href="#home" data-scroll-top>BACK TO THE OPENING ↑</a></div><p>© {new Date().getFullYear()} ASMA HANAN · MADE WITH INTENTION.</p></footer></>;
 }

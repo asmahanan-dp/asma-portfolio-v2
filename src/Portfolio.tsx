@@ -14,6 +14,7 @@ import AboutSection from "./components/portfolio/AboutSection";
 import SkillsSection from "./components/portfolio/SkillsSection";
 import AIToolsSection from "./components/portfolio/AIToolsSection";
 import ProjectsSection from "./components/portfolio/ProjectsSection";
+import PersonalSection from "./components/portfolio/PersonalSection";
 import ContactSection from "./components/portfolio/ContactSection";
 import SectionDock from "./components/portfolio/SectionDock";
 import RealmGuide from "./components/portfolio/RealmGuide";
@@ -37,6 +38,7 @@ export default function Portfolio() {
       <ProjectsSection />
       <SkillsSection />
       <AIToolsSection />
+      <PersonalSection />
       <ContactSection />
       <RealmGuide />
       <SectionDock />
