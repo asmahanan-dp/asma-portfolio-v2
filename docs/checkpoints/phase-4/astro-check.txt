@@ -1,0 +1,15 @@
+11:04:03 [WARN] [vite] warning: `esbuild` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `oxc` instead.
+11:04:03 [WARN] [vite] warning: `optimizeDeps.esbuildOptions` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `optimizeDeps.rolldownOptions` instead.
+11:04:03 [WARN] [vite] You or a plugin you are using have set `optimizeDeps.esbuildOptions` but this option is now deprecated. Vite now uses Rolldown to optimize the dependencies. Please use `optimizeDeps.rolldownOptions` instead.
+11:04:03 [types] Generated 21ms
+11:04:03 [check] Getting diagnostics for Astro files in /Users/asmahanan/asma-portfolio...
+src/components/portfolio/ContactSection.tsx:61:29 - warning ts(6387): The signature '(commandId: string, showUI?: boolean | undefined, value?: string | undefined): boolean' of 'document.execCommand' is deprecated.
+
+61     const copied = document.execCommand("copy");
+                               ~~~~~~~~~~~
+
+Result (55 files): 
+- 0 errors
+- 0 warnings
+- 1 hint
+

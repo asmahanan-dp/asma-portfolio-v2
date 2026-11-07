@@ -1,0 +1,37 @@
+.portfolio--director .director-section-header { margin-bottom: clamp(45px,6vw,90px); }
+.portfolio--director .director-section-header .director-kicker { margin-bottom: 25px; }
+.portfolio--director .director-about-grid { display: grid; grid-template-columns: .85fr 1fr; gap: clamp(40px,9vw,150px); align-items: start; }
+.portfolio--director .director-about-visual { padding-top: 10px; }
+.portfolio--director .director-about-portrait { position: relative; margin: 0 0 60px; }
+.portfolio--director .director-about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; object-position: center 18%; }
+.portfolio--director .director-about-portrait figcaption { display: flex; justify-content: space-between; gap: 18px; margin-top: 15px; font: 8px/1.8 var(--director-mono); color: #b6c2e0; letter-spacing: .08em; }
+.portfolio--director .director-about-film { width: 85%; margin-left: 15%; position: relative; }
+.portfolio--director .director-about-film .cinematic-video__surface { opacity: .8; }
+.portfolio--director .director-about-film .cinematic-video__caption { font-size: 8px; }
+.portfolio--director .director-film-note { display: block; font: 8px var(--director-mono); letter-spacing: .15em; color: #9caed4; margin-top: 10px; }
+.portfolio--director .director-about-copy > .director-kicker { margin-bottom: 25px; }
+.portfolio--director .director-about-lead { font: 400 clamp(25px,2.5vw,39px)/1.35 var(--director-serif); color: #edf0fc; }
+.portfolio--director .director-about-paragraph { margin-top: 24px; max-width: 54ch; font-size: 14px; line-height: 1.95; color: #b5c0da; }
+.portfolio--director .director-about-quote { margin: 55px 0 0; padding: 0 0 0 25px; border-left: 1px solid #8598e0; font: italic 400 clamp(30px,3vw,47px)/1.2 var(--director-serif); color: #c4d0ff; }
+.portfolio--director .director-about-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; margin-top: 100px; padding-top: 45px; border-top: 1px solid #273451; }
+.portfolio--director .director-interest-list { padding: 22px 0 0; margin: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 12px; color: #b3c0dd; line-height: 1.6; }
+.portfolio--director .director-about-statement { font: 400 clamp(23px,2.3vw,35px)/1.4 var(--director-serif); color: #cbd5ed; }
+.portfolio--director .director-pillars { display: grid; grid-template-columns: repeat(3,1fr); gap: 35px; margin-top: 75px; }
+.portfolio--director .director-pillars > div { padding-top: 20px; border-top: 1px solid #293752; }
+.portfolio--director .director-pillars span { font: 9px var(--director-mono); color: #889ac7; }
+.portfolio--director .director-pillars h3 { margin: 18px 0 12px; font: 500 clamp(28px,3vw,45px) var(--director-serif); color: #e1e7fa; }
+.portfolio--director .director-pillars p { max-width: 30ch; font-size: 12px; line-height: 1.8; color: #b0bdd9; }
+@media (max-width: 900px) {
+  .portfolio--director .director-about-grid { grid-template-columns: 1fr 1fr; gap: 35px; }
+  .portfolio--director .director-about-portrait figcaption { flex-direction: column; gap: 4px; }
+  .portfolio--director .director-about-film { width: 100%; margin: 0; }
+}
+@media (max-width: 600px) {
+  .portfolio--director .director-about-grid,
+  .portfolio--director .director-about-foot { grid-template-columns: 1fr; gap: 45px; }
+  .portfolio--director .director-about-portrait { margin-bottom: 35px; }
+  .portfolio--director .director-about-portrait figcaption { flex-direction: row; font-size: 7px; }
+  .portfolio--director .director-about-film { width: 85%; margin-left: 15%; }
+  .portfolio--director .director-about-foot { margin-top: 65px; }
+  .portfolio--director .director-pillars { grid-template-columns: 1fr; margin-top: 55px; gap: 25px; }
+}

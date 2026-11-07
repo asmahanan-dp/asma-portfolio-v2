@@ -9,3 +9,7 @@ Nine actual frames were extracted using installed FFmpeg 9.0 into `reference-fra
 ## Phase 3
 
 Build, Astro check and locked checksum/Git verification: PASS. See phase-3/ for real outputs and changed-file inventory. Browser screenshots and device sizes were not verified; native control failed in Phase 3. No locked file was changed.
+
+## Phase 4
+
+Build, Astro check and locked checksum/Git verification: PASS. See phase-4/ for real outputs and changed-file inventory. Browser screenshots and device sizes were not verified; native control failed in Phase 3. No locked file was changed.
