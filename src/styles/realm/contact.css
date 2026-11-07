@@ -1,0 +1,35 @@
+/* Scene 06 — contact and the only other portrait. */
+.portfolio--director .realm-contact__head { max-width: 1050px; }
+.portfolio--director .realm-contact__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .68fr); gap: clamp(30px, 6vw, 90px); align-items: start; margin-top: clamp(42px, 7vw, 84px); }
+.portfolio--director .realm-contact__copy { display: grid; gap: 18px; }
+.portfolio--director .realm-contact__copy > .realm-body { max-width: 58ch; }
+.portfolio--director .realm-contact__mail { justify-self: start; margin-top: 12px; }
+.portfolio--director .realm-contact__channels { margin-top: 32px; border-top: 1px solid #2c3a63; }
+.portfolio--director .realm-contact__channel { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 64px; padding: 10px 0; border-bottom: 1px solid #1f2b4c; }
+.portfolio--director .realm-contact__channel .realm-mono { font-size: 8px; color: #8b9ac4; }
+.portfolio--director .realm-contact__channel a { display: inline-flex; align-items: center; min-height: 44px; font: 400 clamp(15px, 1.7vw, 24px)/1.3 var(--director-serif); color: #e8edff; text-decoration: none; overflow-wrap: anywhere; transition: color .3s, text-shadow .3s; }
+.portfolio--director .realm-contact__channel a:hover, .portfolio--director .realm-contact__channel a:focus-visible { color: #fff; text-shadow: 0 0 16px #7c6cff88; }
+.portfolio--director .realm-contact__channel button { min-width: 76px; min-height: 44px; padding: 8px 12px; border: 1px solid #56679a; background: #0a0e1fcc; color: #c9d4f4; font: 8px var(--director-mono); letter-spacing: .08em; cursor: pointer; transition: border-color .3s, box-shadow .3s, color .3s; }
+.portfolio--director .realm-contact__channel button:hover, .portfolio--director .realm-contact__channel button:focus-visible { border-color: var(--realm-accent-hot); box-shadow: 0 0 18px #7c6cff33; color: #fff; }
+.portfolio--director .realm-contact__feedback { min-height: 66px; margin-top: 16px; }
+.portfolio--director .realm-contact__feedback p { margin: 0; font: 10px/1.7 var(--director-mono); color: #b9c6ea; }
+.portfolio--director .realm-contact__feedback label { display: grid; gap: 8px; margin-top: 10px; font: 8px var(--director-mono); letter-spacing: .1em; color: #8b9ac4; }
+.portfolio--director .realm-contact__feedback input { min-height: 44px; padding: 10px 12px; border: 1px solid #56679a; background: #080c1a; color: #e8edff; font: 11px var(--director-mono); }
+.portfolio--director .realm-contact__portrait { margin: 0; justify-self: end; width: min(100%, 400px); }
+.portfolio--director .realm-contact__portrait-inner { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid #8ea2dd59; background: #080c1c; }
+.portfolio--director .realm-contact__portrait-inner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; filter: saturate(.8) contrast(1.06) brightness(.92); }
+.portfolio--director .realm-contact__portrait-inner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #04050cdb, transparent 46%), radial-gradient(110% 70% at 84% 12%, transparent 60%, #2a2f6b40 100%); pointer-events: none; }
+.portfolio--director .realm-contact__annotation { position: absolute; z-index: 1; padding: 6px 8px; background: #04050ccc; border: 1px solid #56679a; font-size: 8px; color: #d3ddf7; }
+.portfolio--director .realm-contact__annotation--top { top: 14px; left: 14px; }
+.portfolio--director .realm-contact__annotation--bottom { right: 14px; bottom: 14px; }
+.portfolio--director .realm-contact__portrait figcaption { margin-top: 15px; display: grid; gap: 8px; font-size: 8px; line-height: 1.8; color: #a4b2d8; }
+
+@media (max-width: 900px) {
+  .portfolio--director .realm-contact__grid { grid-template-columns: 1fr; }
+  .portfolio--director .realm-contact__portrait { justify-self: start; order: -1; width: min(74vw, 340px); }
+}
+@media (max-width: 600px) {
+  .portfolio--director .realm-contact__channel { grid-template-columns: 1fr auto; }
+  .portfolio--director .realm-contact__channel .realm-mono { grid-column: 1 / 3; }
+  .portfolio--director .realm-contact__mail { width: 100%; }
+}

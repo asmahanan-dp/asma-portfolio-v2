@@ -11,6 +11,9 @@ import RealmHero from "./components/realm/RealmHero";
 import RealmAbout from "./components/realm/RealmAbout";
 import RealmProjects from "./components/realm/RealmProjects";
 import RealmSkills from "./components/realm/RealmSkills";
+import RealmPersonal from "./components/realm/RealmPersonal";
+import RealmContact from "./components/realm/RealmContact";
+import RealmCredits from "./components/realm/RealmCredits";
 
 /** The locked intro mounts this tree only after its existing onComplete. */
 export default function Portfolio() {
@@ -31,6 +34,9 @@ export default function Portfolio() {
       <RealmAbout />
       <RealmProjects />
       <RealmSkills />
+      <RealmPersonal />
+      <RealmContact />
+      <RealmCredits />
     </main>
   );
 }

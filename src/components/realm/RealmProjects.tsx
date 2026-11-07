@@ -68,7 +68,7 @@ export default function RealmProjects() {
       { clipPath: "inset(0 0 0 100%)" },
       { clipPath: "inset(0 0 0 0%)", duration: 0.85, ease: "power3.inOut" },
     );
-    return () => tween.revert();
+    return () => { tween.revert(); };
   }, [active, reduced]);
 
   return (

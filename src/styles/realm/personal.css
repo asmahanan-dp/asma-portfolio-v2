@@ -1,0 +1,28 @@
+/* Scene 05 — personal, typographic, warmer grade. No portrait. */
+.portfolio--director .realm-personal { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: clamp(18px, 4vw, 64px); }
+.portfolio--director .realm-personal__aside { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; padding-top: 8px; border-right: 1px solid #3b3047; }
+.portfolio--director .realm-personal__index { font: 300 clamp(52px, 6vw, 100px)/1 var(--director-sans); letter-spacing: -.07em; color: #ffffff10; }
+.portfolio--director .realm-personal__aside .realm-mono { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 8px; color: #9b8a86; }
+.portfolio--director .realm-personal__main { min-width: 0; }
+.portfolio--director .realm-personal__head .realm-kicker { color: #e2b79f; }
+.portfolio--director .realm-personal__head .realm-h2 em { color: #e2b79f; }
+.portfolio--director .realm-personal__grid { display: grid; grid-template-columns: minmax(150px, .6fr) minmax(0, 1.5fr) minmax(170px, .7fr); gap: clamp(24px, 4vw, 58px); align-items: start; margin-top: clamp(44px, 7vw, 86px); }
+.portfolio--director .realm-personal__note { display: grid; gap: 12px; }
+.portfolio--director .realm-personal__note .realm-mono { color: #b39a92; font-size: 8px; }
+.portfolio--director .realm-personal__note strong { font: 400 clamp(30px, 3vw, 46px)/1 var(--director-serif); color: #f0e3da; }
+.portfolio--director .realm-personal__note p { margin: 26px 0 0; font: italic 400 clamp(20px, 1.9vw, 28px)/1.35 var(--director-serif); color: #dcc8c0; }
+.portfolio--director .realm-personal__note ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.portfolio--director .realm-personal__note li { padding-bottom: 9px; border-bottom: 1px solid #3b3047; font: 400 13px/1.5 var(--director-sans); color: #d8cbc6; }
+.portfolio--director .realm-personal__type { display: grid; padding-top: 6px; }
+.portfolio--director .realm-personal__type span { font: 400 clamp(48px, 7.4vw, 128px)/.86 var(--director-serif); letter-spacing: -.05em; color: #f3e6dd; }
+.portfolio--director .realm-personal__type span:nth-child(2) { color: #e2b79f; padding-left: .5em; }
+.portfolio--director .realm-personal__type small { margin-top: 34px; font-size: 8px; line-height: 1.9; color: #a8918a; }
+.portfolio--director .realm-personal__closing { max-width: 74ch; margin: clamp(48px, 7vw, 84px) 0 0; padding-top: 26px; border-top: 1px solid #3b3047; font-family: var(--director-serif); font-size: clamp(19px, 2vw, 31px); line-height: 1.45; color: #dccbc4; }
+
+@media (max-width: 900px) {
+  .portfolio--director .realm-personal { grid-template-columns: 1fr; }
+  .portfolio--director .realm-personal__aside { flex-direction: row; align-items: flex-end; border-right: 0; border-bottom: 1px solid #3b3047; padding: 0 0 14px; }
+  .portfolio--director .realm-personal__aside .realm-mono { writing-mode: initial; transform: none; }
+  .portfolio--director .realm-personal__grid { grid-template-columns: 1fr; }
+  .portfolio--director .realm-personal__type { order: -1; }
+}
