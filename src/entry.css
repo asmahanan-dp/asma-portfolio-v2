@@ -200,3 +200,18 @@
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+
+/* Owner-approved Phase 2.5 removal: disable the center golden line. */
+.cinematic-intro::after {
+  content: none;
+}
+
+/* Owner-approved Phase 2.5 removal: hide only the late door-shaped portal. */
+.cinematic-intro .intro-aura {
+  visibility: hidden;
+}
+
+/* Owner-approved Phase 2.5 removal: hide the gates and all their decorations. */
+.portfolio .palace-gates {
+  visibility: hidden;
+}
