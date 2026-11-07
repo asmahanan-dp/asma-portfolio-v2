@@ -10,6 +10,7 @@ import SceneHud from "./components/realm/SceneHud";
 import RealmHero from "./components/realm/RealmHero";
 import RealmAbout from "./components/realm/RealmAbout";
 import RealmProjects from "./components/realm/RealmProjects";
+import RealmSkills from "./components/realm/RealmSkills";
 
 /** The locked intro mounts this tree only after its existing onComplete. */
 export default function Portfolio() {
@@ -29,6 +30,7 @@ export default function Portfolio() {
       <RealmHero />
       <RealmAbout />
       <RealmProjects />
+      <RealmSkills />
     </main>
   );
 }
