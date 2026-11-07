@@ -25,3 +25,15 @@ Build, Astro check and locked checksum/Git verification: PASS. See phase-6/ for 
 ## Phase 7
 
 Build, Astro check and locked checksum/Git verification: PASS. See phase-7/ for real outputs and changed-file inventory. Browser screenshots and device sizes were not verified; native control failed in Phase 3. No locked file was changed.
+
+## Phase 8A
+
+Build, Astro check and locked checksum/Git verification: PASS. See phase-8A/ for real outputs and changed-file inventory. Browser screenshots and device sizes were not verified; native control failed in Phase 3. No locked file was changed.
+
+## Phase 8A
+
+Build, Astro check and locked checksum/Git verification: PASS. See phase-8A/ for real outputs and changed-file inventory. Browser screenshots and device sizes were not verified; native control failed in Phase 3. No locked file was changed.
+
+## Phase 8A
+
+Build, Astro check and locked checksum/Git verification: PASS. See phase-8A/ for real outputs and changed-file inventory. Browser screenshots and device sizes were not verified; native control failed in Phase 3. No locked file was changed.
