@@ -1,48 +1,5 @@
-import { useEffect } from "react";
-import AIToolCategory from "./AIToolCategory";
-import { Lines } from "./TextParts";
 import { AI_TOOL_GROUPS, AI_TOOLS_SUBTITLE } from "../../data/portfolioData";
-
-const TOTAL_TOOLS = AI_TOOL_GROUPS.reduce(
-  (count, group) => count + group.tools.length,
-  0
-);
-
+import "../../styles/cinematic/toolkit.css";
 export default function AIToolsSection() {
-  useEffect(() => {
-    if (import.meta.env.DEV && TOTAL_TOOLS !== 35) {
-      console.warn(`Realm AI tools: expected 35, found ${TOTAL_TOOLS}.`);
-    }
-  }, []);
-
-  return (
-    <section
-      className="ai-tools-section"
-      id="ai-tools"
-      data-total-tools={TOTAL_TOOLS}
-    >
-      <div className="ap-block ap-tools-intro">
-        <p className="section-label reveal">03 / AI TOOLS</p>
-        <p className="ap-tools-kicker reveal">UNIVERSE / II · The tool monoliths</p>
-        <h2 className="split-heading">
-          <Lines
-            lines={[{ text: "35 TOOLS." }, { text: "INFINITE POSSIBILITIES.", accent: true }]}
-          />
-        </h2>
-        <p className="ap-tools-sub reveal">{AI_TOOLS_SUBTITLE}</p>
-        <p className="ap-tools-count reveal">
-          <span>{TOTAL_TOOLS}</span> tools / 04 strips / one horizontal field
-        </p>
-      </div>
-
-      {AI_TOOL_GROUPS.map((group, i) => (
-        <AIToolCategory key={group.title} group={group} index={i} />
-      ))}
-
-      <p className="ap-tools-note">
-        Plates are neutral identifiers, not official logos. Every card opens the
-        tool&apos;s official site.
-      </p>
-    </section>
-  );
+  return <section className="ai-tools-section director-section" id="ai-tools" aria-labelledby="ai-tools-title"><header className="director-toolkit-header" data-reveal><div><p className="director-kicker">04 / CONTINUED · AI TOOLS</p><h2 className="director-heading" id="ai-tools-title">35 tools.<br /><em>Infinite possibilities.</em></h2></div><p className="director-intro">{AI_TOOLS_SUBTITLE}</p></header><div className="director-ai-groups">{AI_TOOL_GROUPS.map((group,index) => <details className="director-ai-group" key={group.title} open={index === 0}><summary><span className="director-kicker">0{index + 1}</span><h3>{group.title}</h3><span>{group.tools.length} TOOLS <span aria-hidden="true">＋</span></span></summary><ul>{group.tools.map(tool => <li key={tool.n}><a href={tool.url} target="_blank" rel="noopener noreferrer" aria-label={`${tool.name}: ${tool.purpose} Official website, opens in a new tab.`}><span className="director-ai-name">{tool.name}</span><span className="director-ai-purpose">{tool.purpose}</span><span className="director-ai-arrow" aria-hidden="true">↗</span></a></li>)}</ul></details>)}</div><p className="director-ai-footnote">Names link to the tools’ official websites. No proficiency ranking is implied.</p></section>;
 }
