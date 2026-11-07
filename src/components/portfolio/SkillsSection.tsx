@@ -1,22 +1,4 @@
-import FloatingSkillsScene from "./FloatingSkillsScene";
-import { Lines } from "./TextParts";
-
+import { SKILL_GROUPS } from "../../data/portfolioData";
 export default function SkillsSection() {
-  return (
-    <section className="ap-block skills-section" id="skills">
-      <div className="ap-head">
-        <p className="section-label reveal">02 / SKILLS</p>
-        <p className="ap-tools-kicker reveal">UNIVERSE / II · THE SKILL FIELD</p>
-        <h2 className="split-heading">
-          <Lines lines={[{ text: "THE TECHNICAL" }, { text: "SPACE.", accent: true }]} />
-        </h2>
-        <p className="ap-skills-note reveal">
-          Technologies and disciplines I am exploring and working with, arranged
-          as 49 plates across four constellations. No percentages, no rankings —
-          just the work in progress.
-        </p>
-      </div>
-      <FloatingSkillsScene />
-    </section>
-  );
+  return <section className="skills-section director-section" id="skills" aria-labelledby="skills-title"><p className="director-kicker">04 / THE TOOLKIT</p><h2 className="director-heading" id="skills-title">The technical <em>space.</em></h2><p className="director-intro">Technologies and disciplines I am exploring and working with.</p><div className="director-skill-baseline">{SKILL_GROUPS.map(group => <div key={group.title}><h3>{group.title}</h3><ul>{group.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div>)}</div></section>;
 }

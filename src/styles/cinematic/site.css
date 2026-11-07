@@ -1,0 +1,87 @@
+/* All selectors stay inside the post-intro tree. Locked legacy CSS stays on disk. */
+.portfolio--director {
+  --director-ink: #040611; --director-midnight: #0a1026; --director-text: #f0f1f8; --director-muted: #b0b9d2; --director-accent: #b4bfff;
+  --realm-gold: #b4bfff; --realm-gold-bright: #f0f1f8; --realm-gold-deep: #7586cc; --realm-text: #f0f1f8; --realm-line: #29324f;
+  --gold: #b4bfff; --gold-line: #29324f; --text: #f0f1f8; --ap-gold: #b4bfff; --ap-text: #f0f1f8; --ap-line: #29324f;
+  position: relative; isolation: isolate; overflow-x: clip; background: var(--director-ink); color: var(--director-text); font-family: var(--director-sans); cursor: auto;
+}
+.portfolio--director a { color: inherit; }
+.portfolio--director a:focus-visible,
+.portfolio--director button:focus-visible { outline: 2px solid var(--director-accent); outline-offset: 5px; }
+.portfolio--director .director-skip { position: fixed; top: 12px; left: 12px; z-index: 250; padding: 15px 20px; background: #f0f1f8; color: #040611; transform: translateY(-200%); }
+.portfolio--director .director-skip:focus { transform: translateY(0); }
+.portfolio--director .portfolio-nav { padding: 20px 6%; min-height: 78px; background: #04061140; border-color: #c3cfff22; backdrop-filter: none; translate: none; }
+.portfolio--director .portfolio-nav.is-solid { background: #040611f5; padding-block: 15px; }
+.portfolio--director .nav-logo { display: flex; flex-direction: column; gap: 6px; font: 12px var(--director-sans); letter-spacing: .16em; color: #f0f1f8; text-shadow: none; }
+.portfolio--director .nav-logo span { font: 7px var(--director-mono); letter-spacing: .12em; color: #aeb9dc; }
+.portfolio--director .nav-label,
+.portfolio--director .nav-contact { color: #d5dcef; font: 9px var(--director-mono); letter-spacing: .12em; }
+.portfolio--director .nav-contact { min-height: 44px; display: inline-flex; align-items: center; }
+.portfolio--director .director-kicker,
+.portfolio--director .section-label { font: 10px var(--director-mono); letter-spacing: .16em; color: var(--director-accent); line-height: 1.8; }
+.portfolio--director .director-heading,
+.portfolio--director .split-heading { font-family: var(--director-serif); font-size: clamp(50px,6.8vw,110px); font-weight: 500; line-height: .98; letter-spacing: -.035em; color: var(--director-text); }
+.portfolio--director .director-heading em,
+.portfolio--director .split-heading .accent { font-weight: inherit; font-style: italic; color: var(--director-accent); background: none; -webkit-text-fill-color: currentColor; }
+.portfolio--director .director-intro { font-size: clamp(14px,1.2vw,17px); line-height: 1.85; color: var(--director-muted); max-width: 50ch; margin-top: 24px; }
+.portfolio--director .director-section,
+.portfolio--director .about-section,
+.portfolio--director .skills-section,
+.portfolio--director .ai-tools-section,
+.portfolio--director .projects-section,
+.portfolio--director .contact-section { position: relative; min-height: 0; padding: clamp(90px,10vw,170px) 6%; background: transparent; border-top: 1px solid #29324f; color: var(--director-text); }
+.portfolio--director .director-action { display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 48px; padding: 15px 20px; background: var(--director-accent); color: #080e23; font: 9px var(--director-mono); letter-spacing: .1em; border: 1px solid var(--director-accent); }
+.portfolio--director .director-action:hover { background: #d0d7ff; }
+.portfolio--director .director-text-link { display: inline-flex; align-items: center; min-height: 44px; font: 10px var(--director-mono); letter-spacing: .08em; border-bottom: 1px solid #6575a3; color: #e1e5f4; }
+.portfolio--director .about-card,
+.portfolio--director .pillar,
+.portfolio--director .about-explore,
+.portfolio--director .ap-philosophy { background: none; box-shadow: none; border-color: #29324f; color: #c4cce1; }
+.portfolio--director .about-bar { display: none; }
+.portfolio--director .ap-quote { font-family: var(--director-serif); color: #e4e8f8; background: none; -webkit-text-fill-color: currentColor; }
+.portfolio--director .ap-tools-kicker { color: #aeb9dc; }
+.portfolio--director .ap-tools-intro { padding: 0 0 60px; background: none; min-height: 0; }
+.portfolio--director .ap-cat { background: none; border-color: #29324f; }
+.portfolio--director .ap-cat::before,
+.portfolio--director .ap-tool::after,
+.portfolio--director .ap-cat-ghost { display: none; }
+.portfolio--director .ap-tool { background: #0b1225; border-color: #29324f; box-shadow: none; color: #d6ddf2; }
+.portfolio--director .ap-tool-plate { background: none; color: #c6d0ff; border-color: #394669; }
+.portfolio--director .director-skill-baseline { margin-top: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.portfolio--director .director-skill-baseline h3 { font: 12px var(--director-mono); color: var(--director-accent); }
+.portfolio--director .director-skill-baseline ul { display: flex; flex-wrap: wrap; gap: 12px 20px; padding: 20px 0 0; list-style: none; font-size: 14px; line-height: 1.6; color: #c1cbe2; }
+.portfolio--director .director-film-list { display: grid; gap: 90px; margin-top: 55px; }
+.portfolio--director .director-film-list h3 { font: 500 clamp(26px,4vw,54px) var(--director-serif); margin: 10px 0; }
+.portfolio--director .director-film-list article > p:last-child { color: var(--director-muted); max-width: 65ch; line-height: 1.8; }
+.portfolio--director .director-film-list .director-kicker { margin-top: 20px; }
+.portfolio--director .clapper { box-shadow: none; border-color: #354362; background: #0b1225; }
+.portfolio--director .clapper-arm,
+.portfolio--director .clapper-stripes { background: #18223b; }
+.portfolio--director .contact-reel { background: none; border-color: #29324f; box-shadow: none; }
+.portfolio--director .contact-reel a,
+.portfolio--director .contact-connect,
+.portfolio--director .contact-actions a { color: #c6d0ff; background: none; }
+.portfolio--director .copy-button { min-height: 44px; }
+.portfolio--director .ap-dock { background: #060b18ee; border-color: #344261; box-shadow: none; bottom: 12px; }
+.portfolio--director .ap-dock a { color: #bfc9e3; min-height: 44px; display: inline-flex; align-items: center; }
+.portfolio--director .ap-dock a.is-active { color: #fff; }
+.portfolio--director .ap-calm { color: #cbd5f2; border-color: #344261; min-height: 44px; }
+.portfolio--director .guide-toggle { background: #151e35; border-color: #5b6d9c; color: #e3eaff; box-shadow: none; }
+.portfolio--director .realm-guide { background: #0a1024f8; border-color: #3d4f76; color: #d8e0f4; }
+.portfolio--director .guide-message { background: #101a30; border-color: #293c61; }
+.portfolio--director .guide-head { background: none; }
+.portfolio--director .guide-title,
+.portfolio--director .guide-kicker { color: #c0cdff; }
+.portfolio--director .guide-form input { background: #080e20; color: #fff; }
+@media (max-width: 760px) {
+  .portfolio--director .nav-label { display: none; }
+  .portfolio--director .nav-logo { font-size: 10px; }
+  .portfolio--director .nav-contact { font-size: 8px; }
+  .portfolio--director .director-skill-baseline { grid-template-columns: 1fr; }
+  .portfolio--director .director-section,
+  .portfolio--director .about-section,
+  .portfolio--director .skills-section,
+  .portfolio--director .ai-tools-section,
+  .portfolio--director .projects-section,
+  .portfolio--director .contact-section { padding: 80px 6%; }
+}

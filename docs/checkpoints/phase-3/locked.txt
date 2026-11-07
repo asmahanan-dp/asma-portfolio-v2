@@ -1,0 +1,5 @@
+PASS: 12 locked files match approved Phase 2.5 checksums and Git diff against 17f56cd is empty.
+PASS: all original public assets remain unchanged.
+PASS: all new cinematic CSS is scoped under .portfolio--director.
+PASS: 18 prepared derivative hashes and their originals match.
+PASS: Phase 1 skip-control removal remains intact.

@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import RealmCanvas from "./RealmCanvas";
 import AIToolCategory from "./AIToolCategory";
 import { Lines } from "./TextParts";
 import { AI_TOOL_GROUPS, AI_TOOLS_SUBTITLE } from "../../data/portfolioData";
@@ -23,7 +22,6 @@ export default function AIToolsSection() {
       data-total-tools={TOTAL_TOOLS}
     >
       <div className="ap-block ap-tools-intro">
-        <RealmCanvas variant="stream" />
         <p className="section-label reveal">03 / AI TOOLS</p>
         <p className="ap-tools-kicker reveal">UNIVERSE / II · The tool monoliths</p>
         <h2 className="split-heading">
