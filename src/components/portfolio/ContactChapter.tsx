@@ -1,10 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { CONTACT } from "../../data/portfolioData";
-import CinematicVideo from "../media/CinematicVideo";
 import { scrollToTop } from "../../lib/scroll";
 
-const CONTACT_VIDEO = "/videos/contact-cinematic.mp4";
+const CONTACT_VIDEO = "/videos/Woman_and_cat_in_environment_cc7c7a12.mp4";
 
 type Channel = {
   label: string;
@@ -12,7 +10,6 @@ type Channel = {
   href: string;
   icon: ReactNode;
   external?: boolean;
-  placeholder?: boolean;
 };
 
 const PhoneIcon = (
@@ -41,8 +38,44 @@ const GitHubIcon = (
   </svg>
 );
 
+const CHANNELS: Channel[] = [
+  {
+    label: "PHONE",
+    value: "+91 9944566360",
+    href: "tel:+919944566360",
+    icon: PhoneIcon,
+  },
+  {
+    label: "EMAIL",
+    value: "asmahanan2007@gmail.com",
+    href: "mailto:asmahanan2007@gmail.com",
+    icon: MailIcon,
+  },
+  {
+    label: "LINKEDIN",
+    value: "linkedin.com/in/asma-hanan",
+    href: "https://www.linkedin.com/in/asma-hanan/",
+    icon: LinkedInIcon,
+    external: true,
+  },
+  {
+    label: "GITHUB",
+    value: "github.com/asmahanan-dp",
+    href: "https://github.com/asmahanan-dp",
+    icon: GitHubIcon,
+    external: true,
+  },
+];
+
 export default function ContactChapter() {
   const ref = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [reducedMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const year = new Date().getFullYear();
 
   useEffect(() => {
@@ -61,35 +94,29 @@ export default function ContactChapter() {
     return () => observer.disconnect();
   }, []);
 
-  const channels: Channel[] = [
-    {
-      label: "Phone",
-      value: CONTACT.phone,
-      href: CONTACT.phoneHref,
-      icon: PhoneIcon,
-    },
-    {
-      label: "Email",
-      value: CONTACT.email,
-      href: `mailto:${CONTACT.email}`,
-      icon: MailIcon,
-    },
-    {
-      label: "LinkedIn",
-      value: CONTACT.linkedinLabel,
-      href: CONTACT.linkedin,
-      icon: LinkedInIcon,
-      external: true,
-      placeholder: CONTACT.linkedinIsPlaceholder,
-    },
-    {
-      label: "GitHub",
-      value: CONTACT.githubLabel,
-      href: CONTACT.github,
-      icon: GitHubIcon,
-      external: true,
-    },
-  ];
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reducedMotion || videoFailed) {
+      video.pause();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, [reducedMotion, videoFailed]);
 
   const openAppointment = () => {
     window.dispatchEvent(new CustomEvent("asma:open-appointment"));
@@ -102,14 +129,22 @@ export default function ContactChapter() {
       ref={ref}
       aria-labelledby="contact-title"
     >
-      <div className="contact-film" aria-hidden="true">
-        <CinematicVideo src={CONTACT_VIDEO} className="contact-video" aspectRatio="auto" priority={2} />
-        <div className="contact-grade" />
-        <div className="contact-vignette" />
-        <div className="contact-hud-grid" />
-      </div>
-
       <div className="pf-shell contact-shell">
+        <div className={`contact-video-frame${videoFailed ? " is-failed" : ""}`}>
+          <video
+            ref={videoRef}
+            autoPlay={!reducedMotion}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="Futuristic blue environment with a woman, a cat and a glowing planet"
+            onError={() => setVideoFailed(true)}
+          >
+            <source src={CONTACT_VIDEO} type="video/mp4" />
+          </video>
+        </div>
+
         <div className="contact-hud">
           <span className="contact-corner contact-corner-tl" aria-hidden="true" />
           <span className="contact-corner contact-corner-tr" aria-hidden="true" />
@@ -123,54 +158,31 @@ export default function ContactChapter() {
             <p className="contact-kicker">DIRECT CHANNEL — OPEN</p>
             <h2 className="pf-headline contact-title" id="contact-title">
               <span className="mask-line">
-                <span>LET&apos;S CREATE</span>
-              </span>
-              <span className="mask-line">
-                <span>
-                  SOMETHING <em>EXTRAORDINARY.</em>
-                </span>
+                <span>LET&apos;S CONNECT</span>
               </span>
             </h2>
             <p className="pf-lede contact-lede">
-              Have an idea, a creative challenge, or a project worth exploring? The portal is open.
+              Have an idea, a project, or just want to say hi? I&apos;d love to hear from you.
             </p>
           </header>
 
           <ul className="contact-channels" aria-label="Contact details">
-            {channels.map((channel) => (
+            {CHANNELS.map((channel) => (
               <li key={channel.label}>
-                {channel.placeholder ? (
-                  <div
-                    className="contact-channel is-disabled"
-                    aria-disabled="true"
-                    aria-label={`${channel.label} - link pending, real profile URL not provided`}
-                  >
-                    <span className="contact-channel-icon">{channel.icon}</span>
-                    <span className="contact-channel-label">
-                      {channel.label}
-                      <i>PENDING</i>
-                    </span>
-                    <span className="contact-channel-value">{channel.value}</span>
-                    <span className="contact-channel-arrow" aria-hidden="true">
-                      —
-                    </span>
-                  </div>
-                ) : (
-                  <a
-                    className="contact-channel"
-                    href={channel.href}
-                    target={channel.external ? "_blank" : undefined}
-                    rel={channel.external ? "noopener noreferrer" : undefined}
-                    aria-label={`${channel.label}: ${channel.value}`}
-                  >
-                    <span className="contact-channel-icon">{channel.icon}</span>
-                    <span className="contact-channel-label">{channel.label}</span>
-                    <span className="contact-channel-value">{channel.value}</span>
-                    <span className="contact-channel-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                )}
+                <a
+                  className="contact-channel"
+                  href={channel.href}
+                  target={channel.external ? "_blank" : undefined}
+                  rel={channel.external ? "noopener noreferrer" : undefined}
+                  aria-label={`${channel.label}: ${channel.value}`}
+                >
+                  <span className="contact-channel-icon">{channel.icon}</span>
+                  <span className="contact-channel-label">{channel.label}</span>
+                  <span className="contact-channel-value">{channel.value}</span>
+                  <span className="contact-channel-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
               </li>
             ))}
           </ul>

@@ -1086,11 +1086,48 @@
   z-index: 2;
 }
 
+.contact-video-frame {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto clamp(28px, 4vw, 48px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.6vw, 20px);
+  background: linear-gradient(145deg, #04122a 0%, #072a4f 58%, #0d4470 100%);
+  box-shadow:
+    0 0 0 1px rgba(92, 225, 255, 0.22),
+    0 28px 70px -30px rgba(0, 0, 0, 0.92),
+    0 0 68px -18px rgba(86, 175, 238, 0.55);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s ease,
+    transform 1s var(--ease-expo);
+}
+
+.contact-chapter.is-inview .contact-video-frame {
+  opacity: 1;
+  transform: none;
+}
+
+.contact-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: linear-gradient(145deg, #04122a 0%, #072a4f 58%, #0d4470 100%);
+}
+
+.contact-video-frame.is-failed video {
+  display: none;
+}
+
 .contact-hud {
   position: relative;
-  max-width: 1120px;
+  max-width: 1240px;
   margin-inline: auto;
-  padding: clamp(26px, 4vw, 56px);
+  padding: clamp(26px, 4vw, 56px) clamp(22px, 3vw, 40px);
   border: 1px solid rgba(92, 225, 255, 0.38);
   background: linear-gradient(160deg, rgba(4, 18, 38, 0.84) 0%, rgba(3, 10, 24, 0.66) 100%);
   box-shadow:
@@ -1185,7 +1222,7 @@
 
 .contact-channels {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(10px, 1.2vw, 14px);
 }
 
@@ -1225,7 +1262,7 @@
   align-items: center;
   gap: 4px 14px;
   min-height: 112px;
-  padding: 20px clamp(16px, 1.8vw, 24px);
+  padding: 20px 16px;
   overflow: hidden;
   border: 1px solid var(--contact-line);
   background: linear-gradient(120deg, rgba(6, 22, 44, 0.78) 0%, rgba(4, 12, 26, 0.52) 100%);
@@ -1401,6 +1438,12 @@
 }
 
 /* ---------- responsive ---------- */
+
+@media (max-width: 1359px) {
+  .contact-channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 1100px) {
   .about-copy,
@@ -1592,6 +1635,12 @@
 
   .contact-video video {
     animation: none;
+  }
+
+  .contact-video-frame {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .contact-hud,
