@@ -153,9 +153,6 @@ function HeroSection() {
                   {letter}
                 </span>
               ))}
-              <span className="hero-letter hero-dot" aria-hidden="true">
-                .
-              </span>
             </span>
           </h1>
 

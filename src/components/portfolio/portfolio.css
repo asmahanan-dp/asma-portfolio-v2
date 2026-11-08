@@ -510,16 +510,6 @@ main {
   will-change: transform, opacity, filter;
 }
 
-.hero-dot {
-  background: linear-gradient(180deg, #f8fbff 0%, #dce9ff 60%, #a9c2e6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none;
-  animation: none;
-}
-
 .hero-signature {
   display: flex;
   flex-wrap: wrap;
