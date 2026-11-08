@@ -65,6 +65,25 @@ export default function GlobalBackground() {
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
+  // The atmosphere reads brighter over the hero, then eases back so the
+  // chapters below stay legible. CSS handles the 0.8s opacity transition.
+  useEffect(() => {
+    const layer = layerRef.current;
+    const hero = document.getElementById("home");
+    if (!layer || !hero) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        layer.classList.toggle("is-hero", entry.isIntersecting);
+      },
+      { threshold: 0.12 },
+    );
+
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="global-atmosphere" ref={layerRef} aria-hidden="true">
       <div className="global-atmosphere-base" />

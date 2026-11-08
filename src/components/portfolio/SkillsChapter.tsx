@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CinematicVideo from "../media/CinematicVideo";
+import SwipeTrack from "./SwipeTrack";
 import { SKILL_GROUPS } from "../../data/portfolioData";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -72,33 +73,19 @@ export default function SkillsChapter() {
 
   return (
     <section className="chapter skills-chapter" id="skills" ref={ref} aria-labelledby="skills-title">
-      <div className="skills-band">
-        <CinematicVideo
-          src={SKILLS_VIDEO}
-          className="skills-video"
-          aspectRatio="21 / 9"
-          priority={2}
-        />
-        <div className="skills-band-grade" aria-hidden="true" />
-        <div className="skills-band-caption">
-          <span>THE CRAFT / PROCESS</span>
-          <span>03 — 04</span>
-        </div>
-      </div>
-
       <div className="pf-shell">
         <header className="chapter-head skills-head">
           <p className="pf-label">
-            <span>03</span> / THE CRAFT
+            <span>03</span> / CAPABILITIES
           </p>
           <div className="chapter-head-split">
-            <h2 className="pf-headline" id="skills-title">
+            <h2 className="pf-headline skills-headline" id="skills-title">
               <span className="mask-line">
-                <span>THE</span>
+                <span className="skills-headline-lead">Skills in</span>
               </span>
               <span className="mask-line">
-                <span>
-                  <em>CRAFT.</em>
+                <span className="skills-headline-accent">
+                  <em>Motion.</em>
                 </span>
               </span>
             </h2>
@@ -109,7 +96,16 @@ export default function SkillsChapter() {
           </div>
         </header>
 
-        <div className="skill-columns">
+        <div className="skills-stage">
+          <CinematicVideo
+            src={SKILLS_VIDEO}
+            className="skills-video"
+            aspectRatio="16 / 9"
+            priority={2}
+          />
+        </div>
+
+        <SwipeTrack label="Skill groups" className="skills-swipe">
           {SKILL_GROUPS.map((group) => (
             <article className="skill-column" key={group.code}>
               <p className="skill-code">{group.code}</p>
@@ -127,7 +123,7 @@ export default function SkillsChapter() {
               </ul>
             </article>
           ))}
-        </div>
+        </SwipeTrack>
       </div>
     </section>
   );

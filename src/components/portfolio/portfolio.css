@@ -364,10 +364,10 @@ main {
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.26em;
+  font-size: 13px;
+  letter-spacing: 0.22em;
   line-height: 1.7;
-  color: var(--gold);
+  color: var(--ink-muted);
   text-transform: uppercase;
 }
 
@@ -376,8 +376,7 @@ main {
   height: 5px;
   flex: none;
   border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 10px rgba(216, 197, 162, 0.8);
+  background: var(--home-accent, #a8bcdf);
   animation: statusPulse 2.6s ease-in-out infinite;
 }
 
@@ -445,6 +444,7 @@ main {
    ========================================================= */
 
 .hero {
+  --home-accent: #a8bcdf;
   position: relative;
   display: flex;
   min-height: 100svh;
@@ -489,9 +489,9 @@ main {
   font-size: clamp(4.1rem, 18vw, 10rem);
   font-weight: 600;
   line-height: 0.82;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
-  filter: drop-shadow(0 10px 38px rgba(120, 90, 170, 0.28));
+  filter: drop-shadow(0 12px 30px rgba(3, 8, 22, 0.5));
 }
 
 .hero-name-line {
@@ -502,7 +502,7 @@ main {
 
 .hero-letter {
   display: inline-block;
-  background: linear-gradient(180deg, #ffffff 0%, var(--silver) 46%, var(--violet) 100%);
+  background: linear-gradient(180deg, #f8fbff 0%, #e2ecff 48%, #b7cbea 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -511,34 +511,43 @@ main {
 }
 
 .hero-dot {
-  background: none;
-  color: var(--gold-bright);
-  -webkit-text-fill-color: var(--gold-bright);
-  text-shadow:
-    0 0 18px rgba(216, 197, 162, 0.85),
-    0 0 48px rgba(216, 197, 162, 0.45);
-  animation: dotGlow 3.2s ease-in-out infinite;
+  background: linear-gradient(180deg, #f8fbff 0%, #dce9ff 60%, #a9c2e6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation: none;
 }
 
-@keyframes dotGlow {
-  0%,
-  100% {
-    text-shadow:
-      0 0 18px rgba(216, 197, 162, 0.7),
-      0 0 42px rgba(216, 197, 162, 0.3);
-  }
-  50% {
-    text-shadow:
-      0 0 26px rgba(240, 223, 187, 1),
-      0 0 70px rgba(216, 197, 162, 0.6);
-  }
+.hero-signature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: clamp(14px, 2vw, 20px);
+  color: var(--home-accent, #9fb4de);
+}
+
+.hero-signature i {
+  display: block;
+  width: clamp(72px, 14vw, 180px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--home-accent, #9fb4de), transparent);
+}
+
+.hero-signature span {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
 }
 
 .hero-desc {
   max-width: 520px;
   margin-top: clamp(22px, 3vw, 30px);
-  color: rgba(242, 235, 221, 0.68);
-  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: rgba(238, 244, 255, 0.78);
+  font-size: clamp(1rem, 1.2vw, 1.0625rem);
   font-weight: 300;
   line-height: 1.85;
 }
@@ -556,10 +565,10 @@ main {
   align-items: center;
   gap: 6px;
   border-bottom: 1px solid transparent;
-  color: rgba(242, 235, 221, 0.58);
+  color: rgba(238, 244, 255, 0.72);
   font-family: var(--font-mono);
-  font-size: 7px;
-  letter-spacing: 0.2em;
+  font-size: 13px;
+  letter-spacing: 0.16em;
   line-height: 2;
   text-transform: uppercase;
   transition: color 0.35s ease;
@@ -577,10 +586,10 @@ main {
   margin-top: clamp(36px, 6vw, 64px);
   padding-top: 16px;
   border-top: 1px solid var(--line-soft);
-  color: rgba(242, 235, 221, 0.34);
+  color: rgba(238, 244, 255, 0.5);
   font-family: var(--font-mono);
-  font-size: 7px;
-  letter-spacing: 0.18em;
+  font-size: 13px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 

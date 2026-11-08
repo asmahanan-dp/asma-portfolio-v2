@@ -159,6 +159,11 @@ function HeroSection() {
             </span>
           </h1>
 
+          <div className="hero-signature" aria-hidden="true">
+            <i />
+            <span>CREATIVE TECHNOLOGIST / 2026</span>
+          </div>
+
           <p className="hero-desc">
             Building immersive digital experiences where creativity meets technology.
           </p>

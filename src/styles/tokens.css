@@ -120,25 +120,34 @@ body {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 2.6s var(--ease-inout);
+  transition: opacity 0.8s var(--ease-inout);
 }
 
 .global-atmosphere-video.is-ready {
-  opacity: 0.12;
+  opacity: 0.25;
+}
+
+.global-atmosphere.is-hero .global-atmosphere-video.is-ready {
+  opacity: 0.55;
 }
 
 .global-atmosphere-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(3, 6, 15, 0.72);
+  background: rgba(3, 6, 15, 0.3);
+  transition: background 0.8s var(--ease-inout);
+}
+
+.global-atmosphere.is-hero .global-atmosphere-overlay {
+  background: rgba(3, 6, 15, 0.16);
 }
 
 .global-atmosphere-vignette {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at center, transparent 38%, rgba(3, 6, 15, 0.68) 100%),
-    linear-gradient(180deg, rgba(3, 6, 15, 0.55) 0%, transparent 24%, transparent 76%, rgba(3, 6, 15, 0.7) 100%);
+    radial-gradient(ellipse at center, transparent 42%, rgba(3, 6, 15, 0.5) 100%),
+    linear-gradient(180deg, rgba(3, 6, 15, 0.34) 0%, transparent 22%, transparent 78%, rgba(3, 6, 15, 0.5) 100%);
 }
 
 /* ---------- video surface ---------- */
@@ -189,9 +198,9 @@ body {
   gap: 12px;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 9px;
-  line-height: 1;
-  letter-spacing: 0.28em;
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
   color: var(--blue-bright);
   text-transform: uppercase;
 }
@@ -210,10 +219,10 @@ body {
 .pf-headline {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.9rem, 8vw, 7.4rem);
+  font-size: clamp(2.125rem, 4.6vw, 4rem);
   font-weight: 500;
-  line-height: 0.88;
-  letter-spacing: -0.02em;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -223,19 +232,28 @@ body {
   color: var(--violet-bright);
 }
 
+.mask-line {
+  display: block;
+  overflow: hidden;
+}
+
+.mask-line > span {
+  display: inline-block;
+}
+
 .pf-lede {
   max-width: 44ch;
   margin: 0;
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-size: clamp(1rem, 1.2vw, 1.0625rem);
   line-height: 1.75;
   color: var(--ink-muted);
 }
 
 .pf-mono {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 13px;
   line-height: 1.8;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   color: var(--ink-muted);
   text-transform: uppercase;
 }
@@ -292,18 +310,18 @@ body {
 
 .pf-btn {
   display: inline-flex;
-  min-height: 52px;
+  min-height: 56px;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  padding: 15px 22px;
+  padding: 16px 24px;
   border: 1px solid var(--hairline-strong);
   border-radius: 2px;
   background: transparent;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.2em;
+  font-size: 13px;
+  letter-spacing: 0.16em;
   line-height: 1;
   text-transform: uppercase;
   transition:
@@ -569,7 +587,7 @@ body {
 
 @media (max-width: 600px) {
   .pf-headline {
-    font-size: clamp(2.5rem, 12.5vw, 4rem);
+    font-size: clamp(2.125rem, 11vw, 3.25rem);
   }
 
   :root {

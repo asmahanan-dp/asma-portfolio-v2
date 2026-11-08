@@ -79,13 +79,13 @@ export default function AboutChapter() {
             <span>02</span> / THE MIND
           </p>
           <div className="chapter-head-split">
-            <h2 className="pf-headline" id="about-title">
+            <h2 className="pf-headline about-headline" id="about-title">
               <span className="mask-line">
-                <span>BEYOND</span>
+                <span>BEYOND THE</span>
               </span>
               <span className="mask-line">
                 <span>
-                  THE <em>CODE.</em>
+                  <em className="about-code">Code.</em>
                 </span>
               </span>
             </h2>

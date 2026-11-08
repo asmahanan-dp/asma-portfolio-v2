@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CinematicVideo from "../media/CinematicVideo";
+import SwipeTrack from "./SwipeTrack";
 import { AI_TOOLS_SUBTITLE, AI_TOOL_GROUPS } from "../../data/portfolioData";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -50,7 +51,7 @@ export default function AIToolsChapter() {
         });
 
         gsap.fromTo(
-          root.querySelector(".ai-film .cine-media"),
+          root.querySelector(".ai-stage .cine-media"),
           { scale: 1.05 },
           {
             scale: 1,
@@ -68,30 +69,29 @@ export default function AIToolsChapter() {
 
   return (
     <section className="chapter ai-chapter" id="ai-tools" ref={ref} aria-labelledby="ai-title">
-      <div className="ai-film" aria-hidden="true">
-        <CinematicVideo src={AI_VIDEO} className="ai-video" aspectRatio="auto" priority={2} />
-        <div className="ai-film-grade" />
-      </div>
-
       <div className="pf-shell ai-shell">
         <header className="chapter-head ai-head">
           <p className="pf-label">
-            <span>04</span> / THE LAB
+            <span>04</span> / AI TOOLS
           </p>
-          <h2 className="pf-headline" id="ai-title">
+          <h2 className="pf-headline ai-headline" id="ai-title">
             <span className="mask-line">
-              <span>{TOTAL_TOOLS} TOOLS.</span>
+              <span>{TOTAL_TOOLS} AI TOOLS</span>
             </span>
-            <span className="mask-line">
-              <span>
-                INFINITE <em>POSSIBILITIES.</em>
-              </span>
+            <span className="mask-line ai-headline-light">
+              <span>Infinite possibilities.</span>
             </span>
           </h2>
           <p className="pf-lede ai-lede">{AI_TOOLS_SUBTITLE}</p>
         </header>
 
-        <div className="ai-index">
+        <div className="ai-stage">
+          <CinematicVideo src={AI_VIDEO} className="ai-video" aspectRatio="21 / 9" priority={2} />
+        </div>
+
+        <div className="ai-separator" aria-hidden="true" />
+
+        <SwipeTrack label="AI tool categories" className="ai-swipe">
           {AI_TOOL_GROUPS.map((group, groupIndex) => {
             const offset = AI_TOOL_GROUPS.slice(0, groupIndex).reduce(
               (total, item) => total + item.tools.length,
@@ -117,7 +117,7 @@ export default function AIToolsChapter() {
               </section>
             );
           })}
-        </div>
+        </SwipeTrack>
 
         <p className="ai-legend">
           Letter marks are neutral identifiers, not official logos. Tool descriptions describe
