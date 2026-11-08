@@ -1,314 +1,294 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
-import { gsap, ScrollTrigger } from "../../lib/gsap";
-import { SKILL_GROUPS } from "../../data/portfolioData";
-import SkillCategory from "./SkillCategory";
+import { useEffect, useRef } from "react";
+import { SKILLS } from "../../data/portfolioData";
 
-const TOTAL_SKILLS = SKILL_GROUPS.reduce(
-  (count, group) => count + group.skills.length,
-  0
-);
+const BASE_TILT = -0.16;
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
-/** Small deterministic random so the star field is stable between renders. */
-function makeRandom(seed: number) {
-  let value = seed % 2147483647;
-  if (value <= 0) value += 2147483646;
-  return () => {
-    value = (value * 16807) % 2147483647;
-    return (value - 1) / 2147483646;
-  };
+interface DragState {
+  active: boolean;
+  captured: boolean;
+  moved: boolean;
+  pointerId: number;
+  startX: number;
+  startY: number;
+  lastX: number;
+  lastY: number;
+  lastTime: number;
+  velocityX: number;
+  velocityY: number;
 }
 
-/**
- * The universe skill field.
- * Desktop: a real CSS 3D space — clusters sit at different depths, the scroll
- * dollies the camera, the pointer tilts the field and every rectangular plate
- * floats on its own seeded cycle. Mobile and reduced-motion get a clean
- * two-column flat list of the same 49 skills.
- */
 export default function FloatingSkillsScene() {
-  const sceneRef = useRef<HTMLDivElement>(null);
-  const cameraRef = useRef<HTMLDivElement>(null);
-  const spaceRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const chipRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
   useEffect(() => {
-    if (import.meta.env.DEV && TOTAL_SKILLS !== 49) {
-      console.warn(`Realm skills: expected 49, found ${TOTAL_SKILLS}.`);
-    }
-  }, []);
+    const wrap = wrapRef.current;
+    const stage = stageRef.current;
+    if (!wrap || !stage) return;
 
-  useLayoutEffect(() => {
-    const scene = sceneRef.current;
-    const camera = cameraRef.current;
-    const space = spaceRef.current;
-    if (!scene || !camera || !space) return;
+    const chips = chipRefs.current.filter((chip): chip is HTMLSpanElement => chip !== null);
+    if (chips.length === 0) return;
 
-    const mm = gsap.matchMedia();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const points = chips.map((_, index) => {
+      const y = 1 - (index / (chips.length - 1)) * 2;
+      const radius = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = index * GOLDEN_ANGLE;
+      return {
+        x: Math.cos(theta) * radius,
+        y,
+        z: Math.sin(theta) * radius,
+      };
+    });
 
-    mm.add(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const clusters = gsap.utils.toArray<HTMLElement>(".skill-cluster", space);
-        const plates = gsap.utils.toArray<HTMLElement>(".skill-plate", space);
+    const drag: DragState = {
+      active: false,
+      captured: false,
+      moved: false,
+      pointerId: -1,
+      startX: 0,
+      startY: 0,
+      lastX: 0,
+      lastY: 0,
+      lastTime: 0,
+      velocityX: 0,
+      velocityY: 0,
+    };
 
-        clusters.forEach((cluster, index) => {
-          const depth = [0, -120, -70, -180][index] ?? 0;
-          const tilt = [0, 2.4, -2.2, 1.4][index] ?? 0;
-          gsap.set(cluster, { z: depth, rotationY: tilt });
-        });
-
-        plates.forEach((plate) => {
-          const depth = Number(plate.dataset.depth ?? 0);
-          const tilt = Number(plate.dataset.tilt ?? 0) * 0.35;
-          gsap.set(plate, {
-            z: depth,
-            rotationY: tilt,
-            transformOrigin: "50% 50%",
-          });
-        });
-
-        // slow seeded float, only after the entrance and while on screen
-        let active = false;
-        let introDone = false;
-        let calm = document.documentElement.dataset.calm === "1";
-        const floats = plates.map((plate, index) => {
-          const seed = makeRandom(index * 97 + 13);
-          return gsap.to(plate, {
-            y: `+=${4 + seed() * 10}`,
-            z: `+=${8 + seed() * 18}`,
-            duration: 4.6 + seed() * 3.4,
-            delay: -(seed() * 6),
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-            paused: true,
-          });
-        });
-
-        const sync = () => {
-          floats.forEach((tween) =>
-            introDone && active && !calm ? tween.play() : tween.pause()
-          );
-        };
-
-        // entrance: plates arrive from deep space once
-        gsap.from(plates, {
-          opacity: 0,
-          z: -520,
-          duration: 1.15,
-          stagger: { each: 0.011, from: "random" },
-          ease: "power3.out",
-          scrollTrigger: { trigger: scene, start: "top 78%", once: true },
-          onComplete: () => {
-            introDone = true;
-            sync();
-          },
-        });
-
-        // camera dolly through the field
-        gsap.fromTo(
-          camera,
-          { z: -340, rotationX: 11 },
-          {
-            z: 90,
-            rotationX: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: scene,
-              start: "top 90%",
-              end: "bottom 18%",
-              scrub: 0.7,
-            },
-          }
-        );
-
-        const visibility = ScrollTrigger.create({
-          trigger: scene,
-          start: "top bottom",
-          end: "bottom top",
-          onToggle: (self) => {
-            active = self.isActive;
-            sync();
-          },
-        });
-
-        const onCalm = (event: Event) => {
-          calm = (event as CustomEvent<boolean>).detail === true;
-          sync();
-        };
-        window.addEventListener("realm-calm", onCalm);
-
-        // pointer tilt for the whole field
-        const rotateX = gsap.quickTo(space, "rotationX", {
-          duration: 1.1,
-          ease: "power3.out",
-        });
-        const rotateY = gsap.quickTo(space, "rotationY", {
-          duration: 1.1,
-          ease: "power3.out",
-        });
-        const onMove = (event: PointerEvent) => {
-          const rect = scene.getBoundingClientRect();
-          rotateY(((event.clientX - rect.left) / rect.width - 0.5) * 8);
-          rotateX(-((event.clientY - rect.top) / rect.height - 0.5) * 5);
-        };
-        const onLeave = () => {
-          rotateY(0);
-          rotateX(0);
-        };
-        scene.addEventListener("pointermove", onMove);
-        scene.addEventListener("pointerleave", onLeave);
-
-        return () => {
-          window.removeEventListener("realm-calm", onCalm);
-          scene.removeEventListener("pointermove", onMove);
-          scene.removeEventListener("pointerleave", onLeave);
-          visibility.kill();
-          floats.forEach((tween) => tween.kill());
-        };
-      }
-    );
-
-    return () => mm.revert();
-  }, []);
-
-  // ambient constellation: straight links and tiny square stars only
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const context = canvas.getContext("2d");
-    if (!context) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const random = makeRandom(2026);
-    const stars = Array.from({ length: 54 }, () => ({
-      x: random(),
-      y: random(),
-      size: random() > 0.82 ? 2 : 1,
-      alpha: 0.12 + random() * 0.5,
-      drift: 0.000004 + random() * 0.000015,
-    }));
-    const links = Array.from({ length: 13 }, (_, index) => ({
-      a: Math.floor(random() * stars.length),
-      b: Math.floor(random() * stars.length),
-      alpha: 0.04 + (index % 3) * 0.014,
-    }));
-
-    let width = 0;
-    let height = 0;
+    let radius = 160;
+    let rotationX = BASE_TILT;
+    let rotationY = 0.35;
     let raf = 0;
-    let running = false;
-    let calm = false;
+    let lastFrame = performance.now();
     let visible = true;
-    let last = performance.now();
+    let running = false;
 
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw(0);
+    const measure = () => {
+      radius = Math.max(126, Math.min(wrap.clientWidth * 0.41, wrap.clientHeight * 0.46, 260));
     };
 
-    const draw = (dt: number) => {
-      context.clearRect(0, 0, width, height);
+    const render = (now: number, animate: boolean) => {
+      const delta = Math.min(now - lastFrame, 48);
+      lastFrame = now;
+      const dt = delta / 1000;
 
-      context.lineWidth = 1;
-      links.forEach((link) => {
-        const a = stars[link.a];
-        const b = stars[link.b];
-        if (!a || !b) return;
-        context.strokeStyle = `rgba(190, 214, 255, ${link.alpha})`;
-        context.beginPath();
-        context.moveTo(a.x * width, a.y * height);
-        context.lineTo(b.x * width, b.y * height);
-        context.stroke();
+      if (animate && visible && !document.hidden) {
+        if (!drag.active) {
+          rotationY += (0.16 + drag.velocityY) * dt;
+          rotationX += drag.velocityX * dt;
+          rotationX += (BASE_TILT - rotationX) * Math.min(1, dt * 0.9);
+          drag.velocityY *= Math.pow(0.9, dt * 60);
+          drag.velocityX *= Math.pow(0.9, dt * 60);
+        }
+      }
+
+      const cosX = Math.cos(rotationX);
+      const sinX = Math.sin(rotationX);
+      const cosY = Math.cos(rotationY);
+      const sinY = Math.sin(rotationY);
+
+      chips.forEach((chip, index) => {
+        const point = points[index];
+        if (!point) return;
+
+        const x = point.x * cosY - point.z * sinY;
+        const z = point.x * sinY + point.z * cosY;
+        const y = point.y * cosX - z * sinX;
+        const depth = point.y * sinX + z * cosX;
+        const normalizedDepth = (depth + 1) / 2;
+
+        const scale = 0.7 + normalizedDepth * 0.52;
+        const opacity = 0.2 + normalizedDepth * 0.8;
+
+        chip.style.transform = `translate(-50%, -50%) translate3d(${x * radius}px, ${y * radius}px, ${depth * radius * 0.55}px) scale(${scale})`;
+        chip.style.opacity = opacity.toFixed(3);
+        chip.style.zIndex = String(Math.round(100 + depth * 80));
       });
 
-      stars.forEach((star) => {
-        star.y += star.drift * dt;
-        if (star.y > 1.01) star.y = -0.01;
-        context.fillStyle = `rgba(236, 240, 255, ${star.alpha})`;
-        context.fillRect(star.x * width, star.y * height, star.size, star.size);
-      });
+      const bob = animate && !reduceMotion.matches ? Math.sin(now * 0.0009) * 7 : 0;
+      stage.style.transform = `translate3d(0, ${bob.toFixed(2)}px, 0)`;
     };
 
-    const frame = (now: number) => {
-      const dt = Math.min(now - last, 50);
-      last = now;
-      draw(dt);
-      raf = requestAnimationFrame(frame);
+    const loop = (now: number) => {
+      render(now, true);
+      raf = window.requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (running || reduceMotion.matches) return;
+      running = true;
+      lastFrame = performance.now();
+      raf = window.requestAnimationFrame(loop);
     };
 
     const stop = () => {
       running = false;
-      cancelAnimationFrame(raf);
+      if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
     };
 
-    const start = () => {
-      if (running || calm || !visible || reduced.matches || document.hidden) return;
-      running = true;
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
+    const onPointerDown = (event: PointerEvent) => {
+      if (reduceMotion.matches) return;
+      drag.active = true;
+      drag.captured = false;
+      drag.moved = false;
+      drag.pointerId = event.pointerId;
+      drag.startX = event.clientX;
+      drag.startY = event.clientY;
+      drag.lastX = event.clientX;
+      drag.lastY = event.clientY;
+      drag.lastTime = performance.now();
+      drag.velocityX = 0;
+      drag.velocityY = 0;
     };
 
-    const sync = () => {
-      if (calm || !visible || reduced.matches || document.hidden) stop();
-      else start();
+    const onPointerMove = (event: PointerEvent) => {
+      if (!drag.active || event.pointerId !== drag.pointerId) return;
+
+      if (!drag.moved) {
+        const distance = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+        if (distance <= 5) return;
+        drag.moved = true;
+        drag.captured = true;
+        wrap.setPointerCapture(event.pointerId);
+        wrap.classList.add("is-dragging");
+      }
+
+      const dx = event.clientX - drag.lastX;
+      const dy = event.clientY - drag.lastY;
+      const now = performance.now();
+      const dt = Math.max(8, now - drag.lastTime) / 1000;
+
+      rotationY += dx * 0.0065;
+      rotationX = Math.max(-1.15, Math.min(1.15, rotationX + dy * 0.0045));
+      drag.velocityY = (dx * 0.0065) / dt;
+      drag.velocityX = (dy * 0.0045) / dt;
+
+      drag.lastX = event.clientX;
+      drag.lastY = event.clientY;
+      drag.lastTime = now;
     };
 
-    const onCalm = (event: Event) => {
-      calm = (event as CustomEvent<boolean>).detail === true;
-      sync();
+    const endDrag = (event: PointerEvent) => {
+      if (!drag.active || event.pointerId !== drag.pointerId) return;
+      drag.active = false;
+      drag.moved = false;
+      wrap.classList.remove("is-dragging");
+      if (drag.captured && wrap.hasPointerCapture(event.pointerId)) {
+        wrap.releasePointerCapture(event.pointerId);
+      }
+      drag.captured = false;
     };
-    const onVisibility = () => sync();
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    });
-    const resizeObserver = new ResizeObserver(resize);
+    const onPointerCancel = (event: PointerEvent) => {
+      endDrag(event);
+    };
 
-    observer.observe(canvas);
-    resizeObserver.observe(canvas);
-    window.addEventListener("realm-calm", onCalm);
-    document.addEventListener("visibilitychange", onVisibility);
-    reduced.addEventListener("change", sync);
+    const onResize = () => {
+      measure();
+      render(performance.now(), false);
+    };
 
-    resize();
-    sync();
+    const onReducedMotionChange = () => {
+      if (reduceMotion.matches) {
+        stop();
+        render(performance.now(), false);
+      } else {
+        start();
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stop();
+      else if (visible) start();
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        visible = entry.isIntersecting;
+        if (visible) start();
+        else stop();
+      },
+      { threshold: 0.08 },
+    );
+
+    const resizeObserver = new ResizeObserver(onResize);
+
+    measure();
+    render(performance.now(), false);
+    resizeObserver.observe(wrap);
+    observer.observe(wrap);
+    wrap.addEventListener("pointerdown", onPointerDown);
+    wrap.addEventListener("pointermove", onPointerMove);
+    wrap.addEventListener("pointerup", endDrag);
+    wrap.addEventListener("pointercancel", onPointerCancel);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", onPointerCancel);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    reduceMotion.addEventListener("change", onReducedMotionChange);
+
+    if (!reduceMotion.matches) start();
 
     return () => {
       stop();
       observer.disconnect();
       resizeObserver.disconnect();
-      window.removeEventListener("realm-calm", onCalm);
-      document.removeEventListener("visibilitychange", onVisibility);
-      reduced.removeEventListener("change", sync);
+      wrap.removeEventListener("pointerdown", onPointerDown);
+      wrap.removeEventListener("pointermove", onPointerMove);
+      wrap.removeEventListener("pointerup", endDrag);
+      wrap.removeEventListener("pointercancel", onPointerCancel);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", onPointerCancel);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      reduceMotion.removeEventListener("change", onReducedMotionChange);
     };
   }, []);
 
   return (
     <div
-      className="skills-universe"
-      ref={sceneRef}
-      data-skill-count={TOTAL_SKILLS}
+      className="skills-sphere"
+      ref={wrapRef}
+      data-cursor="SPIN"
+      aria-label="Interactive three-dimensional sphere of skills. Drag in any direction to spin."
     >
-      <canvas className="skills-constellation" ref={canvasRef} aria-hidden="true" />
+      <div className="skills-ring skills-ring-one" aria-hidden="true" />
+      <div className="skills-ring skills-ring-two" aria-hidden="true" />
+      <div className="skills-ring skills-ring-three" aria-hidden="true" />
 
-      <div className="skills-camera" ref={cameraRef}>
-        <div className="skills-space" ref={spaceRef}>
-          {SKILL_GROUPS.map((group, index) => (
-            <SkillCategory key={group.title} group={group} index={index} />
-          ))}
+      <div className="skills-stage" ref={stageRef}>
+        <div className="skills-core" aria-hidden="true">
+          <span>SKILLS</span>
+          <small>24 DISCIPLINES</small>
         </div>
+        {SKILLS.map((skill, index) => (
+          <span
+            className="skill-chip"
+            key={skill}
+            ref={(element) => {
+              chipRefs.current[index] = element;
+            }}
+            aria-hidden="true"
+          >
+            {skill}
+          </span>
+        ))}
       </div>
 
-      <p className="skills-count" aria-hidden="true">
-        <span>{TOTAL_SKILLS}</span> DISCIPLINES / 04 CLUSTERS / NO RANKINGS
+      <p className="skills-hint" aria-hidden="true">
+        DRAG TO SPIN <span>·</span> RELEASE TO DRIFT
       </p>
+
+      <ul className="sr-only">
+        {SKILLS.map((skill) => (
+          <li key={skill}>{skill}</li>
+        ))}
+      </ul>
     </div>
   );
 }

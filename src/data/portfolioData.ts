@@ -1,120 +1,172 @@
+// Replace with your real details.
+// Contact details, project copy, tool names and skill names are intentionally editable placeholders.
 
-export const PROFILE = {
-  name: "ASMA HANAN",
-  pageTitle: "ASMA HANAN — A CINEMATIC DIGITAL EXPERIENCE",
-  role: "Creative Technologist · AI Explorer · Computer Science Student",
-  location: "India",
-  portrait: "/images/asma-portrait.png",
-
-  about: [
-    "I'm a Computer Science undergraduate fascinated by the intersection of technology, creativity, and intelligent systems.",
-    "Driven by curiosity and a passion for experimentation, I explore emerging technologies, modern development tools, and the art of transforming ideas into immersive digital experiences.",
-    "My interests span artificial intelligence, creative development, cinematic web experiences, and intelligent automation.",
-    "I enjoy discovering how thoughtful engineering and creative vision can transform technology into something expressive, interactive, and meaningful.",
-    "For me, every project is an opportunity to learn, experiment, and push the boundaries of what a digital experience can become.",
-  ],
-
-  exploring: [
-    "AI Development",
-    "Creative Coding",
-    "Web Technologies",
-    "Automation",
-    "Cinematic Web Experiences",
-    "Interactive Digital Experiences",
-    "Emerging AI Technologies",
-  ],
-};
-
-export const CONTACT = {
-  github: "https://github.com/asmahanan-dp",
-  githubLabel: "github.com/asmahanan-dp",
-  email: "asmahanan2007@gmail.com",
-  phone: "+91 9944566360",
-  phoneHref: "tel:+919944566360",
-};
-
-export interface SkillGroup {
-  title: string;
-  skills: string[];
+export interface Profile {
+  pageTitle: string;
+  role: string;
+  location: string;
+  about: string[];
+  exploring: string[];
 }
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const PROFILE: Profile = {
+  pageTitle: "Asma Hanan - Creative Technologist",
+  role: "Creative Technologist",
+  location: "Remote · Worldwide",
+  about: [
+    "I build digital experiences that sit at the intersection of design, code and story — work that is felt before it is understood.",
+    "My approach is simple: technology should feel less like a tool and more like a place. A room with atmosphere. A screen with a pulse.",
+    "From cinematic interfaces to intelligent systems, I care about the details that make an experience feel alive — the timing of a transition, the weight of a word, the silence between two ideas.",
+    "Every project begins with a question, moves through experimentation, and ends with something that invites people in rather than asking them to figure it out.",
+  ],
+  exploring: [
+    "Creative coding",
+    "AI-native interfaces",
+    "Motion systems",
+    "Generative visuals",
+    "Spatial web",
+    "Human-centred AI",
+  ],
+};
+
+export interface Contact {
+  github: string;
+  githubLabel: string;
+  email: string;
+  phone: string;
+  phoneHref: string;
+}
+
+export const CONTACT: Contact = {
+  github: "https://github.com/your-username",
+  githubLabel: "github.com/your-username",
+  email: "YOUR_EMAIL@example.com",
+  phone: "+00 000 000 0000",
+  phoneHref: "tel:+000000000000",
+};
+
+export interface Project {
+  index: string;
+  title: string;
+  category: string;
+  year: string;
+  description: string;
+  tags: string[];
+  video: string;
+  videoWebm?: string;
+}
+
+export const PROJECTS: Project[] = [
   {
-    title: "DEVELOPMENT & PROGRAMMING",
-    skills: [
-      "React",
-      "Astro",
-      "TypeScript",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Python",
-      "Java",
-      "C",
-      "C++",
-      "Git",
-      "GitHub",
-      "REST APIs",
-      "JSON",
-      "Node.js",
-      "Vite",
-    ],
+    index: "01",
+    title: "REDEYES MENSPOT",
+    category: "Fashion E-commerce",
+    year: "2026",
+    description:
+      "A shadow-lit commerce experience for a modern menswear label. Editorial pacing, tactile product storytelling and a checkout that never breaks the mood.",
+    tags: ["E-commerce", "Art Direction", "Front-end"],
+    video: "/videos/redeyes-menspot.mp4",
+    videoWebm: "/media/cinematic/projects/redeyes.webm",
   },
   {
-    title: "AI & MACHINE LEARNING",
-    skills: [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Deep Learning",
-      "Generative AI",
-      "Large Language Models",
-      "Prompt Engineering",
-      "Retrieval-Augmented Generation (RAG)",
-      "AI Agents",
-      "Embeddings",
-      "Vector Databases",
-      "Fine-tuning",
-      "Model Context Protocol (MCP)",
-      "AI Automation",
-      "Context Engineering",
-    ],
+    index: "02",
+    title: "AETHER",
+    category: "Digital Experience",
+    year: "2026",
+    description:
+      "An atmospheric digital world built around movement, light and sound. A brand experience designed to be explored rather than scrolled.",
+    tags: ["Immersive", "Motion", "Creative Development"],
+    video: "/videos/aether.mp4",
+    videoWebm: "/media/cinematic/projects/aether.webm",
   },
   {
-    title: "CREATIVE DEVELOPMENT",
-    skills: [
-      "GSAP",
-      "Lenis",
-      "Figma",
-      "UI/UX Design",
-      "Motion Design",
-      "Responsive Design",
-      "Cinematic Web Design",
-      "Interactive Experiences",
-      "Three.js Fundamentals",
-    ],
+    index: "03",
+    title: "DOMAINHOSTLY",
+    category: "Hosting & Domain Platform",
+    year: "2025",
+    description:
+      "A hosting platform reimagined as a calm, confident product. Complex infrastructure translated into a clear visual language and a frictionless flow.",
+    tags: ["Product", "UI/UX", "Platform"],
+    video: "/videos/domainhostly.mp4",
+    videoWebm: "/media/cinematic/projects/domainhostly.webm",
   },
   {
-    title: "TOOLS & WORKFLOW",
-    skills: [
-      "VS Code",
-      "Terminal",
-      "OpenCode",
-      "Cursor",
-      "Debugging",
-      "Testing",
-      "Refactoring",
-      "Workflow Automation",
-      "Database Fundamentals",
-      "MySQL",
-    ],
+    index: "04",
+    title: "SENTRIVA FIELDGUARD",
+    category: "Public Safety Technology",
+    year: "2025",
+    description:
+      "A field-ready safety interface built for high-pressure moments. Fast recognition, legible data and an interaction model that stays out of the way.",
+    tags: ["Safety Tech", "Interface", "Systems"],
+    video: "/videos/sentriva-fieldguard.mp4",
+    videoWebm: "/media/cinematic/projects/sentriva.webm",
   },
 ];
 
+export interface Pillar {
+  index: string;
+  title: string;
+  description: string;
+}
+
+export const PILLARS: Pillar[] = [
+  {
+    index: "01",
+    title: "DREAM",
+    description: "Start with the feeling. The image nobody has built yet. The reason the work should exist.",
+  },
+  {
+    index: "02",
+    title: "DEVELOP",
+    description: "Turn the feeling into structure. Systems, code and motion that hold up under real use.",
+  },
+  {
+    index: "03",
+    title: "DESIGN",
+    description: "Shape the last ten percent. The details people cannot name but always remember.",
+  },
+];
+
+export const MARQUEE_WORDS = [
+  "DREAM",
+  "DEVELOP",
+  "DESIGN",
+  "CREATIVE TECHNOLOGIST",
+  "CINEMATIC WEB",
+  "IMMERSIVE EXPERIENCES",
+];
+
+export const SKILLS = [
+  "React",
+  "TypeScript",
+  "JavaScript",
+  "HTML",
+  "CSS",
+  "GSAP",
+  "Lenis",
+  "Vite",
+  "Node.js",
+  "Python",
+  "Java",
+  "C++",
+  "Git",
+  "Figma",
+  "UI/UX",
+  "Motion Design",
+  "WebGL",
+  "Creative Coding",
+  "AI",
+  "Prompting",
+  "RAG",
+  "Agents",
+  "Automation",
+  "Accessibility",
+];
+
 export interface AITool {
-  n: number;
   name: string;
-  purpose: string;
-  url: string;
+  mark?: string;
+  description: string;
 }
 
 export interface AIToolGroup {
@@ -122,244 +174,73 @@ export interface AIToolGroup {
   tools: AITool[];
 }
 
-export const AI_TOOLS_TITLE =
-  "35 TOOLS. INFINITE POSSIBILITIES.";
-
 export const AI_TOOLS_SUBTITLE =
-  "Exploring the evolving world of AI through intelligent development tools, creative platforms, and automation.";
+  "A working constellation of intelligent tools — for thinking, building, generating and shaping the next version of an idea.";
 
 export const AI_TOOL_GROUPS: AIToolGroup[] = [
   {
-    title: "AI ASSISTANTS",
+    title: "CHAT & REASONING",
     tools: [
-      {
-        n: 1,
-        name: "ChatGPT",
-        purpose: "Conversational AI assistant from OpenAI.",
-        url: "https://chatgpt.com",
-      },
-      {
-        n: 2,
-        name: "Claude",
-        purpose: "AI assistant from Anthropic for writing, analysis and code.",
-        url: "https://claude.ai",
-      },
-      {
-        n: 3,
-        name: "Google Gemini",
-        purpose: "Google's multimodal AI assistant.",
-        url: "https://gemini.google.com",
-      },
-      {
-        n: 4,
-        name: "GitHub Copilot",
-        purpose: "AI pair programmer inside the editor.",
-        url: "https://github.com/features/copilot",
-      },
-      {
-        n: 5,
-        name: "Cursor",
-        purpose: "AI-first code editor.",
-        url: "https://cursor.com",
-      },
+      { name: "ChatGPT", mark: "GPT", description: "Conversational reasoning, drafting and rapid exploration." },
+      { name: "Claude", mark: "CL", description: "Long-context analysis, writing and careful thinking." },
+      { name: "Gemini", mark: "GM", description: "Multimodal assistance across text, image and code." },
+      { name: "Perplexity", mark: "PX", description: "Answer engine with sources attached to every claim." },
+      { name: "DeepSeek", mark: "DS", description: "Open reasoning models for code and structured problems." },
+      { name: "Mistral Le Chat", mark: "M", description: "Fast, concise assistance from open-weight models." },
     ],
   },
-
   {
-    title: "AI CODING & DEVELOPMENT",
+    title: "CODING",
     tools: [
-      {
-        n: 6,
-        name: "OpenCode",
-        purpose: "Open-source AI coding agent for the terminal.",
-        url: "https://opencode.ai",
-      },
-      {
-        n: 7,
-        name: "Windsurf",
-        purpose: "AI-powered IDE with agentic coding.",
-        url: "https://windsurf.com",
-      },
-      {
-        n: 8,
-        name: "Replit",
-        purpose: "Browser-based coding platform with an AI agent.",
-        url: "https://replit.com",
-      },
-      {
-        n: 9,
-        name: "Bolt.new",
-        purpose: "Prompt-to-app builder that runs in the browser.",
-        url: "https://bolt.new",
-      },
-      {
-        n: 10,
-        name: "Lovable",
-        purpose: "Builds web apps from natural-language prompts.",
-        url: "https://lovable.dev",
-      },
-      {
-        n: 11,
-        name: "v0",
-        purpose: "Generates UI components from prompts.",
-        url: "https://v0.dev",
-      },
-      {
-        n: 12,
-        name: "Cline",
-        purpose: "Autonomous coding agent for VS Code.",
-        url: "https://cline.bot",
-      },
-      {
-        n: 13,
-        name: "Aider",
-        purpose: "AI pair programming in your terminal.",
-        url: "https://aider.chat",
-      },
-      {
-        n: 14,
-        name: "Continue",
-        purpose: "Open-source AI code assistant for IDEs.",
-        url: "https://continue.dev",
-      },
-      {
-        n: 15,
-        name: "Tabnine",
-        purpose: "AI code completion and chat.",
-        url: "https://www.tabnine.com",
-      },
+      { name: "GitHub Copilot", mark: "GH", description: "In-editor pair programming and completion." },
+      { name: "Cursor", mark: "CU", description: "An editor built around AI-first workflows." },
+      { name: "OpenCode", mark: "OC", description: "Terminal-native agentic coding and refactoring." },
+      { name: "Windsurf", mark: "WS", description: "Agentic IDE for multi-file product work." },
+      { name: "Cline", mark: "CN", description: "Autonomous coding agent inside VS Code." },
+      { name: "v0", mark: "V0", description: "Prompt-to-interface generation for web products." },
     ],
   },
-
   {
-    title: "AI & MACHINE LEARNING",
+    title: "IMAGE",
     tools: [
-      {
-        n: 16,
-        name: "Hugging Face",
-        purpose: "Hub for models, datasets and demos.",
-        url: "https://huggingface.co",
-      },
-      {
-        n: 17,
-        name: "Google Colab",
-        purpose: "Hosted notebooks for Python and ML.",
-        url: "https://colab.research.google.com",
-      },
-      {
-        n: 18,
-        name: "Kaggle",
-        purpose: "Datasets, notebooks and ML competitions.",
-        url: "https://www.kaggle.com",
-      },
-      {
-        n: 19,
-        name: "Ollama",
-        purpose: "Run open language models locally.",
-        url: "https://ollama.com",
-      },
-      {
-        n: 20,
-        name: "LM Studio",
-        purpose: "Desktop app for running local models.",
-        url: "https://lmstudio.ai",
-      },
-      {
-        n: 21,
-        name: "LangChain",
-        purpose: "Framework for LLM apps and agents.",
-        url: "https://www.langchain.com",
-      },
-      {
-        n: 22,
-        name: "LlamaIndex",
-        purpose: "Data framework for RAG applications.",
-        url: "https://www.llamaindex.ai",
-      },
-      {
-        n: 23,
-        name: "Chroma",
-        purpose: "Open-source vector database.",
-        url: "https://www.trychroma.com",
-      },
-      {
-        n: 24,
-        name: "Pinecone",
-        purpose: "Managed vector database.",
-        url: "https://www.pinecone.io",
-      },
-      {
-        n: 25,
-        name: "n8n",
-        purpose: "Workflow automation with AI nodes.",
-        url: "https://n8n.io",
-      },
+      { name: "Midjourney", mark: "MJ", description: "Atmospheric concept imagery and art direction." },
+      { name: "DALL·E", mark: "DE", description: "Prompt-driven image generation and editing." },
+      { name: "Adobe Firefly", mark: "FF", description: "Generative imagery with a commercial-safe focus." },
+      { name: "Stable Diffusion", mark: "SD", description: "Local, controllable image pipelines." },
+      { name: "Ideogram", mark: "ID", description: "Image generation with unusually strong typography." },
+      { name: "Leonardo AI", mark: "LA", description: "Game-ready assets and consistent visual systems." },
     ],
   },
-
   {
-    title: "AI DESIGN, RESEARCH & CREATIVE TOOLS",
+    title: "VIDEO",
     tools: [
-      {
-        n: 26,
-        name: "Figma AI",
-        purpose: "AI features inside Figma for design work.",
-        url: "https://www.figma.com/ai",
-      },
-      {
-        n: 27,
-        name: "OpenArt",
-        purpose: "AI image generation and creative platform.",
-        url: "https://openart.ai",
-      },
-      {
-        n: 28,
-        name: "Midjourney",
-        purpose: "AI image generation.",
-        url: "https://www.midjourney.com",
-      },
-      {
-        n: 29,
-        name: "Adobe Firefly",
-        purpose: "Adobe's generative AI for images and effects.",
-        url: "https://firefly.adobe.com",
-      },
-      {
-        n: 30,
-        name: "Runway",
-        purpose: "AI video generation and editing.",
-        url: "https://runwayml.com",
-      },
-      {
-        n: 31,
-        name: "Perplexity",
-        purpose: "AI answer engine with cited sources.",
-        url: "https://www.perplexity.ai",
-      },
-      {
-        n: 32,
-        name: "NotebookLM",
-        purpose: "Google's AI research notebook.",
-        url: "https://notebooklm.google",
-      },
-      {
-        n: 33,
-        name: "ElevenLabs",
-        purpose: "AI voice and speech generation.",
-        url: "https://elevenlabs.io",
-      },
-      {
-        n: 34,
-        name: "Zapier",
-        purpose: "Connects apps with automated workflows.",
-        url: "https://zapier.com",
-      },
-      {
-        n: 35,
-        name: "Make",
-        purpose: "Visual automation platform.",
-        url: "https://www.make.com",
-      },
+      { name: "Runway", mark: "RW", description: "Generative video, editing and visual effects." },
+      { name: "Sora", mark: "SO", description: "Text-to-video scenes with cinematic continuity." },
+      { name: "Pika", mark: "PK", description: "Playful motion generation for short-form ideas." },
+      { name: "Luma Dream Machine", mark: "LU", description: "Image-to-motion with a filmic feel." },
+      { name: "Kling", mark: "KL", description: "Expressive character and camera movement." },
+    ],
+  },
+  {
+    title: "AUDIO & VOICE",
+    tools: [
+      { name: "ElevenLabs", mark: "EL", description: "Natural speech synthesis and voice design." },
+      { name: "Suno", mark: "SU", description: "Full songs from a text prompt." },
+      { name: "Udio", mark: "UD", description: "Generative music with detailed direction." },
+      { name: "Murf", mark: "MU", description: "Voiceover production for product and film." },
+      { name: "Descript", mark: "DS", description: "Text-based audio and video editing." },
+      { name: "Adobe Podcast", mark: "AP", description: "Studio-grade speech cleanup in the browser." },
+    ],
+  },
+  {
+    title: "DESIGN & PRODUCTIVITY",
+    tools: [
+      { name: "Figma AI", mark: "FG", description: "Design acceleration inside a shared canvas." },
+      { name: "Framer AI", mark: "FR", description: "Prompt-assisted site design and publishing." },
+      { name: "Notion AI", mark: "NT", description: "Knowledge capture, summarising and planning." },
+      { name: "Gamma", mark: "GA", description: "Fast, elegant decks from rough notes." },
+      { name: "Canva Magic Studio", mark: "CV", description: "Everyday visual production with AI assists." },
+      { name: "Zapier", mark: "ZP", description: "Automation between the tools already in use." },
     ],
   },
 ];
