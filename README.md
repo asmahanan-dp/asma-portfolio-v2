@@ -1,74 +1,100 @@
-# ASMA HANAN — The Director’s Cut
+# ASMA HANAN — Cinematic Portfolio
 
-Existing Astro + React + TypeScript portfolio with GSAP, one Lenis instance, HTML video scenes and a local guided assistant. The owner’s intro and Phase 1/2.5 changes are locked. No Python, additional dependency, server adapter or AI service was introduced in Phases 3–9.
+Vite + React 19 + TypeScript portfolio with GSAP, one shared Lenis scroll and a
+local portfolio assistant. The original cinematic intro is byte-for-byte
+untouched. No dependency was added for the cinematic upgrade.
 
 ## Run locally
 
 ```sh
-cd /Users/asmahanan/asma-portfolio
+npm install
 npm run dev
 ```
 
-Open the URL printed by Astro, normally **http://localhost:4321/**. If that port is in use, Astro prints the next available port. Let the existing intro finish (about 27 seconds plus media readiness); there are no Skip Opening buttons. Reduced-motion visitors follow the existing direct-to-portfolio behavior.
+Vite prints the local URL (normally **http://localhost:5173/**). The intro runs
+for about 27 seconds and has no skip button. When it finishes, the portfolio
+mounts once and does not replay the intro.
 
-After the intro expect moving temporary footage, large background name, serif foreground title and the actual photographic portrait. Scroll through About, four promotional/concept project films, the discipline explorer, all 35 AI tools, Personal, Contact and closing credits. Scene numbers and links use the existing Lenis instance. Film pause controls are separate from the locked intro. The assistant is labelled GUIDED MODE and works locally without a key.
-
-The film is deliberately labelled TEMPORARY: the final subject-free environment and transparent portrait have not been supplied. The current walking figure is creative prototype footage, not documentary footage of Asma. There are no new orbs, generated particles, floating skill canvases or unrelated characters rendered.
-
-Production preview:
+Production build and preview:
 
 ```sh
 npm run build
-npm run preview -- --host 127.0.0.1 --port 4322
+npm run preview
 ```
 
-Then visit **http://127.0.0.1:4322/**. The site remains a static build; no AI endpoint exists in this preview.
+## Sections
+
+The post-intro page runs in this order:
+
+1. **Home** — the existing portrait scene and marquee, with a bottom seam into About.
+2. **About / THE MIND** — profile copy, facts and the atmosphere film.
+3. **Skills / THE CRAFT** — four groups built only from the existing skill data.
+4. **AI Tools / THE LAB** — all 35 existing tools, grouped by capability.
+5. **Projects / THE GALLERY** — four project films on a selectable stage.
+6. **Contact / THE FINALE** — real phone, email and GitHub links, a clearly
+   labelled LinkedIn placeholder, and an appointment CTA.
+
+### Media map
+
+Atmosphere: `global-background.mp4`, ` about-brain.mp4`,
+` skills-showcase.mp4`, ` ai-tools-showcase.mp4`, `contact-cinematic.mp4`.
+(The three atmosphere files with a leading space are requested URL-encoded.)
+
+Projects: `redeyes-menspot.mp4`, `aether.mp4`, `domainhostly.mp4`,
+`sentriva-fieldguard.mp4`.
+
+`src/lib/videoEngine.ts` attaches sources lazily near the viewport, starts at
+the `#t=0.1` first frame, plays only when at least 35% visible, caps playback at
+two videos, pauses hidden tabs, respects reduced motion and Save-Data, and hides
+failed videos with a `console.warn`. Files were not re-encoded or renamed.
+
+## Contact details
+
+Phone, email and GitHub are restored from the project's earlier content file.
+LinkedIn was never supplied, so the UI and assistant label
+`https://www.linkedin.com/in/your-profile` as a placeholder. Replace it in
+`src/data/portfolioData.ts` rather than inventing a profile.
+
+## ASMA AI
+
+The assistant is a 64px inline-SVG robot that lazy-loads its panel only after
+the first open. Answers are local and data-backed by default, including the
+contact links, skills, tools and projects in `src/data/portfolioData.ts`.
+
+Optional remote endpoints are documented in `.env.example`:
+
+```sh
+PUBLIC_ASSISTANT_ENDPOINT=
+PUBLIC_APPOINTMENT_ENDPOINT=
+```
+
+Both are empty by default. With no appointment endpoint, the seven-step request
+flow prepares a `mailto:` draft that the visitor must send; nothing is booked
+automatically. A response can be shown as **Confirmed** only when a real
+endpoint returns JSON `{ "status": "confirmed" }`. Requests are limited to one
+per 60 seconds in the browser and the form includes an off-screen honeypot.
+
+`vite.config.ts` exposes both `VITE_` and `PUBLIC_` environment prefixes. Never
+put a secret behind `PUBLIC_`; anything with that prefix is shipped to the
+browser.
 
 ## Verify
 
 ```sh
+npm run lint
 npm run build
-npx --no-install astro check
-npx --no-install tsc --noEmit -p tsconfig.json
-npx --no-install tsc --noEmit -p tsconfig.app.json
-npx --no-install tsc --noEmit -p tsconfig.node.json
-node --test scripts/check-cinematic-playback.test.mjs scripts/check-guided-assistant.test.mjs scripts/check-assistant-server.test.mjs
-node scripts/check-cinematic-accessibility.mjs
-node scripts/verify-cinematic-foundation.mjs
+npx tsc -b
 ```
 
-`@astrojs/check` checks Astro templates and TypeScript for mistakes during development; it does not add a visitor-facing feature. It was already installed during the approved foundation phase. `scripts/checkpoint-phase.mjs 9` saves build/check/lock outputs. `scripts/report-cinematic-performance.mjs` measures built file sizes, not browser transfers.
+The cinematic upgrade was checked in WebKit at 1440px, 768px and 390px,
+including intro hand-off, section order, navigation, lazy media and the two-video
+cap, contact links, assistant chat, appointment validation and mailto fallback,
+reduced motion, Save-Data and hidden-tab pause. The intro files remain unchanged
+against baseline commit `2e8bdd5`.
 
-## Project guide
+## Notes
 
-- `src/Portfolio.tsx`: post-intro composition. The existing RealmExperience hand-off is unchanged.
-- `src/components/portfolio/`: scene components, film player, carousel, discipline explorer, assistant and navigation.
-- `src/styles/cinematic/` and `src/cinema-hero.css`: styles scoped under `.portfolio--director`; locked global styles stay untouched.
-- `src/lib/cinematicPlayback.ts`: one visible film at a time; tab visibility, errors, pause, retry and cleanup.
-- `src/data/cinematicMedia.ts`: labelled prototype, four prepared films and one-line final asset swaps.
-- `src/data/assistant-knowledge.ts`: existing published facts only; unknown personal/project details are TODOs.
-- `src/lib/server/`: inactive provider/limits starter, excluded from the browser graph.
-- `docs/chatbot/ready-to-activate/chat.ts`: inactive route outside `src/pages`; it does not run or cost money.
-
-## Handoff documents
-
-- [Final report and reference comparison](docs/checkpoints/final-report.md)
-- [Changed files, one-line purposes](docs/checkpoints/files-changed.md)
-- [Actual reference observations](docs/checkpoints/reference-match-sheet.md)
-- [Final asset instructions and FFmpeg commands](docs/cinematic-assets.md)
-- [AI activation steps](docs/chatbot/ACTIVATE.md)
-- [Media provenance](VIDEO_CREDITS.md)
-- [Accepted locked-file hashes](docs/checkpoints/locked-current.json)
-- [Validation evidence and responsive hero captures](docs/checkpoints/phase-9/)
-
-## Later deployment
-
-For the current guided-only site, choose a static host, build with `npm run build`, and publish `dist/` with HTTPS, correct video MIME types, byte-range support and caching. No adapter is needed for static output. No deployment was performed here. Hosting selection, account permissions and final publication remain your decision.
-
-For real AI later, follow [ACTIVATE.md](docs/chatbot/ACTIVATE.md): select host/provider, approve the matching adapter, copy the isolated route, add private server environment values, wire a shared production rate limit, set provider spending controls, test on a private preview, and enable the public client flag last. Both switches are currently false. No credentials or real AI calls were used.
-
-## Restore a phase
-
-Use `git log --oneline` to find a phase, then `git show COMMIT` to review it. `git revert COMMIT` makes a new undo commit; do not use `reset --hard` or force push. Later phases depend on earlier ones, so an isolated earlier-phase revert may need conflict resolution. Rebuild, check types and verify locked hashes after reverting. See the final report for phase commit IDs.
-
-The original baseline is tagged `pre-redesign-backup`. The external ZIP is `/Users/asmahanan/asma-portfolio-checkpoints/asma-portfolio-pre-foundation-20261107.zip`. Never overwrite current work with that archive without first making another backup.
+- No backend, analytics, deployment or AI provider was added.
+- Historical Astro handoff documents remain under `docs/checkpoints/`; they
+  describe an earlier branch and are not the instructions for this Vite app.
+- Media provenance is recorded in [VIDEO_CREDITS.md](VIDEO_CREDITS.md).

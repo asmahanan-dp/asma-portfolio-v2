@@ -35,14 +35,22 @@ export interface Contact {
   email: string;
   phone: string;
   phoneHref: string;
+  linkedin: string;
+  linkedinLabel: string;
+  linkedinIsPlaceholder: boolean;
 }
 
+// Restored from the project's earlier content file. LinkedIn was never supplied,
+// so it stays a clearly labelled, editable placeholder.
 export const CONTACT: Contact = {
-  github: "https://github.com/your-username",
-  githubLabel: "github.com/your-username",
-  email: "YOUR_EMAIL@example.com",
-  phone: "+00 000 000 0000",
-  phoneHref: "tel:+000000000000",
+  github: "https://github.com/asmahanan-dp",
+  githubLabel: "github.com/asmahanan-dp",
+  email: "asmahanan2007@gmail.com",
+  phone: "+91 9944566360",
+  phoneHref: "tel:+919944566360",
+  linkedin: "https://www.linkedin.com/in/your-profile",
+  linkedinLabel: "linkedin.com/in/your-profile",
+  linkedinIsPlaceholder: true,
 };
 
 export interface Project {
@@ -161,6 +169,39 @@ export const SKILLS = [
   "Agents",
   "Automation",
   "Accessibility",
+];
+
+export interface SkillGroup {
+  title: string;
+  code: string;
+  skills: string[];
+}
+
+/**
+ * The same existing skill names, re-grouped typographically. Nothing new is
+ * claimed; the workflow column is restored from the project's earlier data.
+ */
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    title: "Development",
+    code: "01",
+    skills: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Node.js", "Python", "Java", "C++", "Git", "Vite"],
+  },
+  {
+    title: "AI & Machine Learning",
+    code: "02",
+    skills: ["AI", "Prompting", "RAG", "Agents", "Automation"],
+  },
+  {
+    title: "Creative Technology",
+    code: "03",
+    skills: ["GSAP", "Lenis", "WebGL", "Creative Coding", "Motion Design", "UI/UX", "Figma", "Accessibility"],
+  },
+  {
+    title: "Tools & Workflow",
+    code: "04",
+    skills: ["VS Code", "Terminal", "OpenCode", "Cursor", "Testing", "Refactoring", "Workflow Automation", "MySQL"],
+  },
 ];
 
 export interface AITool {
