@@ -996,7 +996,6 @@
   --contact-cyan: #5ce1ff;
   --contact-ink: #f2f8ff;
   --contact-line: rgba(92, 225, 255, 0.32);
-  --contact-edge: #07224b;
   position: relative;
   width: 100%;
   display: block;
@@ -1005,10 +1004,10 @@
   padding-bottom: clamp(6rem, 12vh, 9rem);
   background: linear-gradient(
     180deg,
-    transparent 0,
-    var(--contact-edge) 120px,
-    var(--contact-edge) calc(100% - 120px),
-    transparent 100%
+    var(--navy-950) 0%,
+    #050d24 28%,
+    #050d24 72%,
+    var(--navy-950) 100%
   );
 }
 
@@ -1035,12 +1034,27 @@
   margin-inline: auto;
   aspect-ratio: 16 / 9;
   isolation: isolate;
-  background: var(--contact-edge);
+  background: transparent;
   opacity: 0;
   transform: translateY(24px);
   transition:
     opacity 1.2s cubic-bezier(0.215, 0.61, 0.355, 1),
     transform 1.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.contact-bg::before {
+  content: "";
+  position: absolute;
+  inset: -12% -8%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 30, 90, 0.55) 0%,
+    rgba(6, 16, 50, 0.35) 45%,
+    transparent 75%
+  );
+  filter: blur(40px);
 }
 
 .contact-chapter.is-inview .contact-bg {
@@ -1055,8 +1069,15 @@
   object-fit: contain;
   object-position: center;
   opacity: 0.97;
-  filter: brightness(0.9);
-  mix-blend-mode: screen;
+  filter: brightness(0.88) saturate(1.02);
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
   transform-origin: center;
   animation: contactVideoDrift 20s ease-in-out infinite alternate;
 }
