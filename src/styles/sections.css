@@ -996,14 +996,20 @@
   --contact-cyan: #5ce1ff;
   --contact-ink: #f2f8ff;
   --contact-line: rgba(92, 225, 255, 0.32);
+  --contact-edge: #07224b;
   position: relative;
   width: 100%;
   display: block;
   margin-top: var(--section-gap);
   padding-top: var(--section-pad);
   padding-bottom: clamp(6rem, 12vh, 9rem);
-  background: var(--navy-950);
-  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    transparent 0,
+    var(--contact-edge) 120px,
+    var(--contact-edge) calc(100% - 120px),
+    transparent 100%
+  );
 }
 
 .contact-chapter::before,
@@ -1028,9 +1034,8 @@
   width: min(88%, 1100px);
   margin-inline: auto;
   aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  overflow: hidden;
-  background: transparent;
+  isolation: isolate;
+  background: var(--contact-edge);
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -1049,8 +1054,9 @@
   height: 100%;
   object-fit: contain;
   object-position: center;
-  opacity: 0.96;
-  filter: brightness(0.88) saturate(1.02);
+  opacity: 0.97;
+  filter: brightness(0.9);
+  mix-blend-mode: screen;
   transform-origin: center;
   animation: contactVideoDrift 20s ease-in-out infinite alternate;
 }
