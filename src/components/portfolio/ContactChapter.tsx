@@ -27,8 +27,8 @@ const MailIcon = (
 
 const LinkedInIcon = (
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <rect x="3" y="3" width="18" height="18" rx="2" />
-    <path d="M7.4 10.2v6.4M7.4 7.4v.1M11 16.6v-6.4m0 2.4a2.6 2.6 0 0 1 5.2 0v4" />
+    <circle cx="6" cy="6" r="1.6" />
+    <path d="M6 9.5V19M10 19v-9.5m0 3.2c0-2 1.4-3.4 3.4-3.4 2.1 0 3.1 1.4 3.1 3.9V19" />
   </svg>
 );
 
@@ -118,10 +118,6 @@ export default function ContactChapter() {
     };
   }, [reducedMotion, videoFailed]);
 
-  const openAppointment = () => {
-    window.dispatchEvent(new CustomEvent("asma:open-appointment"));
-  };
-
   return (
     <section
       className="chapter contact-chapter"
@@ -129,74 +125,52 @@ export default function ContactChapter() {
       ref={ref}
       aria-labelledby="contact-title"
     >
+      <div className={`contact-bg${videoFailed ? " is-failed" : ""}`} aria-hidden="true">
+        <video
+          ref={videoRef}
+          autoPlay={!reducedMotion}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+          onError={() => setVideoFailed(true)}
+        >
+          <source src={CONTACT_VIDEO} type="video/mp4" />
+        </video>
+      </div>
+
       <div className="pf-shell contact-shell">
-        <div className={`contact-video-frame${videoFailed ? " is-failed" : ""}`}>
-          <video
-            ref={videoRef}
-            autoPlay={!reducedMotion}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Futuristic blue environment with a woman, a cat and a glowing planet"
-            onError={() => setVideoFailed(true)}
-          >
-            <source src={CONTACT_VIDEO} type="video/mp4" />
-          </video>
-        </div>
+        <div className="contact-content">
+          <h2 className="contact-heading" id="contact-title">
+            LET'S CONNECT
+          </h2>
+          <p className="contact-support">
+            Have a project, role or idea in mind? Let's talk.
+          </p>
 
-        <div className="contact-hud">
-          <span className="contact-corner contact-corner-tl" aria-hidden="true" />
-          <span className="contact-corner contact-corner-tr" aria-hidden="true" />
-          <span className="contact-corner contact-corner-bl" aria-hidden="true" />
-          <span className="contact-corner contact-corner-br" aria-hidden="true" />
-
-          <header className="contact-head">
-            <p className="pf-label">
-              <span>06</span> / THE FINALE
-            </p>
-            <p className="contact-kicker">DIRECT CHANNEL — OPEN</p>
-            <h2 className="pf-headline contact-title" id="contact-title">
-              <span className="mask-line">
-                <span>LET&apos;S CONNECT</span>
-              </span>
-            </h2>
-            <p className="pf-lede contact-lede">
-              Have an idea, a project, or just want to say hi? I&apos;d love to hear from you.
-            </p>
-          </header>
-
-          <ul className="contact-channels" aria-label="Contact details">
+          <ul className="contact-links" aria-label="Contact links">
             {CHANNELS.map((channel) => (
               <li key={channel.label}>
                 <a
-                  className="contact-channel"
+                  className="contact-link"
                   href={channel.href}
                   target={channel.external ? "_blank" : undefined}
                   rel={channel.external ? "noopener noreferrer" : undefined}
                   aria-label={`${channel.label}: ${channel.value}`}
                 >
-                  <span className="contact-channel-icon">{channel.icon}</span>
-                  <span className="contact-channel-label">{channel.label}</span>
-                  <span className="contact-channel-value">{channel.value}</span>
-                  <span className="contact-channel-arrow" aria-hidden="true">
+                  <span className="contact-link-icon">{channel.icon}</span>
+                  <span className="contact-link-copy">
+                    <span className="contact-link-label">{channel.label}</span>
+                    <span className="contact-link-value">{channel.value}</span>
+                  </span>
+                  <span className="contact-link-arrow" aria-hidden="true">
                     ↗
                   </span>
                 </a>
               </li>
             ))}
           </ul>
-
-          <div className="contact-cta">
-            <button type="button" className="pf-btn pf-btn-primary" onClick={openAppointment}>
-              <span>REQUEST AN APPOINTMENT</span>
-              <span aria-hidden="true">↗</span>
-            </button>
-            <p>
-              Opens ASMA AI. No request is sent until you confirm it, and nothing is booked
-              automatically.
-            </p>
-          </div>
         </div>
 
         <footer className="contact-footer">
