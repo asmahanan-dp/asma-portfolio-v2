@@ -999,90 +999,16 @@
   position: relative;
   width: 100%;
   display: block;
+  margin-top: var(--section-gap);
   padding-top: var(--section-pad);
   padding-bottom: clamp(6rem, 12vh, 9rem);
-  background:
-    radial-gradient(ellipse at 55% 30%, #0a2a4a 0%, #04101f 55%, #020814 100%);
+  background: var(--navy-950);
   overflow: hidden;
 }
 
 .contact-chapter::before,
 .contact-chapter::after {
   display: none;
-}
-
-.contact-film {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.contact-film .cine-media {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto !important;
-  background: transparent;
-}
-
-.contact-video {
-  opacity: 1;
-}
-
-.contact-video video {
-  object-fit: cover;
-  animation: contactDrift 28s ease-in-out infinite alternate;
-}
-
-@keyframes contactDrift {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06) translate3d(-1%, 1%, 0);
-  }
-}
-
-.contact-grade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(2, 8, 20, 0.76) 0%,
-      rgba(2, 8, 20, 0.32) 38%,
-      rgba(2, 8, 20, 0.72) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(2, 8, 20, 0.82) 0%,
-      rgba(2, 8, 20, 0.36) 52%,
-      rgba(2, 8, 20, 0.74) 100%
-    );
-}
-
-.contact-vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at 50% 46%,
-    transparent 30%,
-    rgba(2, 8, 20, 0.5) 78%,
-    rgba(2, 8, 20, 0.78) 100%
-  );
-}
-
-.contact-hud-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(92, 225, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(92, 225, 255, 0.05) 1px, transparent 1px);
-  background-size: 76px 76px;
-  mask-image: radial-gradient(ellipse at 50% 46%, #000 8%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 46%, #000 8%, transparent 70%);
 }
 
 .contact-shell {
@@ -1102,11 +1028,19 @@
   width: min(88%, 1100px);
   margin-inline: auto;
   aspect-ratio: 16 / 9;
-  border: 1px solid rgba(80, 160, 255, 0.25);
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   background: transparent;
-  box-shadow: 0 0 40px rgba(80, 160, 255, 0.16);
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1.2s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 1.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.contact-chapter.is-inview .contact-bg {
+  opacity: 1;
+  transform: none;
 }
 
 .contact-bg video {
@@ -1115,7 +1049,19 @@
   height: 100%;
   object-fit: contain;
   object-position: center;
-  opacity: 1;
+  opacity: 0.96;
+  filter: brightness(0.88) saturate(1.02);
+  transform-origin: center;
+  animation: contactVideoDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes contactVideoDrift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.02);
+  }
 }
 
 .contact-bg.is-failed {
@@ -1139,6 +1085,20 @@
   text-align: center;
   color: var(--contact-ink);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+
+.contact-heading::before {
+  content: "";
+  display: block;
+  width: min(60%, 600px);
+  height: 1px;
+  margin: 0 auto clamp(1rem, 2vw, 1.5rem);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(120, 190, 255, 0.25) 50%,
+    transparent 100%
+  );
 }
 
 .contact-support {
@@ -1398,43 +1358,6 @@
 .contact-link:hover .contact-link-arrow,
 .contact-link:focus-visible .contact-link-arrow {
   translate: 2px -2px;
-}
-
-.contact-video-frame {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto clamp(28px, 4vw, 48px);
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: clamp(14px, 1.6vw, 20px);
-  background: linear-gradient(145deg, #04122a 0%, #072a4f 58%, #0d4470 100%);
-  box-shadow:
-    0 0 0 1px rgba(92, 225, 255, 0.22),
-    0 28px 70px -30px rgba(0, 0, 0, 0.92),
-    0 0 68px -18px rgba(86, 175, 238, 0.55);
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.9s ease,
-    transform 1s var(--ease-expo);
-}
-
-.contact-chapter.is-inview .contact-video-frame {
-  opacity: 1;
-  transform: none;
-}
-
-.contact-video-frame video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: linear-gradient(145deg, #04122a 0%, #072a4f 58%, #0d4470 100%);
-}
-
-.contact-video-frame.is-failed video {
-  display: none;
 }
 
 .contact-hud {
@@ -1757,8 +1680,7 @@
 .about-chapter,
 .skills-chapter,
 .ai-chapter,
-.projects-chapter,
-.contact-chapter {
+.projects-chapter {
   margin-top: var(--section-gap);
   padding-block: 0;
 }
@@ -2043,14 +1965,14 @@
     transition: none;
   }
 
-  .contact-video video {
-    animation: none;
-  }
-
-  .contact-video-frame {
+  .contact-bg {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .contact-bg video {
+    animation: none;
   }
 
   .contact-link {
