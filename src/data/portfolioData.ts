@@ -1,5 +1,5 @@
-// Replace with your real details.
-// Contact details, project copy, tool names and skill names are intentionally editable placeholders.
+// Data-driven content. Contact details, project copy, tool names and skill
+// names are editable here.
 
 export interface Profile {
   pageTitle: string;
@@ -40,17 +40,16 @@ export interface Contact {
   linkedinIsPlaceholder: boolean;
 }
 
-// Restored from the project's earlier content file. LinkedIn was never supplied,
-// so it stays a clearly labelled, editable placeholder.
+// Real contact details. LinkedIn points to the official public profile.
 export const CONTACT: Contact = {
   github: "https://github.com/asmahanan-dp",
   githubLabel: "github.com/asmahanan-dp",
   email: "asmahanan2007@gmail.com",
   phone: "+91 9944566360",
   phoneHref: "tel:+919944566360",
-  linkedin: "https://www.linkedin.com/in/your-profile",
-  linkedinLabel: "linkedin.com/in/your-profile",
-  linkedinIsPlaceholder: true,
+  linkedin: "https://www.linkedin.com/in/asma-hanan-1104a9453",
+  linkedinLabel: "linkedin.com/in/asma-hanan-1104a9453",
+  linkedinIsPlaceholder: false,
 };
 
 export interface Project {
@@ -145,30 +144,56 @@ export const MARQUEE_WORDS = [
 ];
 
 export const SKILLS = [
-  "React",
-  "TypeScript",
-  "JavaScript",
-  "HTML",
-  "CSS",
-  "GSAP",
-  "Lenis",
-  "Vite",
-  "Node.js",
-  "Python",
-  "Java",
-  "C++",
-  "Git",
-  "Figma",
-  "UI/UX",
-  "Motion Design",
-  "WebGL",
-  "Creative Coding",
-  "AI",
-  "Prompting",
-  "RAG",
-  "Agents",
-  "Automation",
-  "Accessibility",
+  "Python Programming",
+  "Java Programming",
+  "C++ Programming",
+  "JavaScript Programming",
+  "TypeScript Programming",
+  "SQL",
+  "Data Structures & Algorithms",
+  "Object-Oriented Programming",
+  "Database Management Systems",
+  "Operating Systems",
+  "Frontend Development",
+  "React Development",
+  "Next.js Development",
+  "Responsive Web Development",
+  "UI Component Architecture",
+  "Backend Development",
+  "Full-Stack Development",
+  "Django Development",
+  "REST API Development",
+  "Spring Boot Development",
+  "Database Design",
+  "Database Query Optimization",
+  "Software Architecture",
+  "System Design",
+  "Microservices Architecture",
+  "Distributed Systems",
+  "Artificial Intelligence",
+  "Machine Learning",
+  "Deep Learning",
+  "Generative AI",
+  "Large Language Models",
+  "Agentic AI Development",
+  "Multi-Agent Systems",
+  "Retrieval-Augmented Generation",
+  "AI Model Integration",
+  "Prompt Engineering",
+  "Vector Embeddings",
+  "AI Model Evaluation",
+  "AI Workflow Automation",
+  "Model Fine-Tuning",
+  "Cloud Computing",
+  "DevOps Engineering",
+  "CI/CD Pipeline Development",
+  "Containerization",
+  "GPU Computing",
+  "Software Testing",
+  "Debugging & Troubleshooting",
+  "Performance Optimization",
+  "Secure Software Development",
+  "Mobile Application Development",
 ];
 
 export interface SkillGroup {
@@ -178,30 +203,114 @@ export interface SkillGroup {
 }
 
 /**
- * The same existing skill names, re-grouped typographically. Nothing new is
- * claimed; the workflow column is restored from the project's earlier data.
+ * Engineering capability areas for the skills display. Each entry describes a
+ * capability or area of interest, not an employment claim or years of experience.
  */
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    title: "Development",
+    title: "Programming & Computer Science",
     code: "01",
-    skills: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Node.js", "Python", "Java", "C++", "Git", "Vite"],
+    skills: [
+      "Python Programming",
+      "Java Programming",
+      "C++ Programming",
+      "JavaScript Programming",
+      "TypeScript Programming",
+      "SQL",
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "Database Management Systems",
+      "Operating Systems",
+    ],
   },
   {
-    title: "AI & Machine Learning",
+    title: "Frontend Engineering",
     code: "02",
-    skills: ["AI", "Prompting", "RAG", "Agents", "Automation"],
+    skills: [
+      "Frontend Development",
+      "React Development",
+      "Next.js Development",
+      "Responsive Web Development",
+      "UI Component Architecture",
+    ],
   },
   {
-    title: "Creative Technology",
+    title: "Backend Engineering",
     code: "03",
-    skills: ["GSAP", "Lenis", "WebGL", "Creative Coding", "Motion Design", "UI/UX", "Figma", "Accessibility"],
+    skills: [
+      "Backend Development",
+      "Full-Stack Development",
+      "Django Development",
+      "REST API Development",
+      "Spring Boot Development",
+    ],
   },
   {
-    title: "Tools & Workflow",
+    title: "Database & Architecture",
     code: "04",
-    skills: ["VS Code", "Terminal", "OpenCode", "Cursor", "Testing", "Refactoring", "Workflow Automation", "MySQL"],
+    skills: [
+      "Database Design",
+      "Database Query Optimization",
+      "Software Architecture",
+      "System Design",
+      "Microservices Architecture",
+      "Distributed Systems",
+    ],
   },
+  {
+    title: "AI & Agentic AI",
+    code: "05",
+    skills: [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Deep Learning",
+      "Generative AI",
+      "Large Language Models",
+      "Agentic AI Development",
+      "Multi-Agent Systems",
+      "Retrieval-Augmented Generation",
+      "AI Model Integration",
+      "Prompt Engineering",
+      "Vector Embeddings",
+      "AI Model Evaluation",
+      "AI Workflow Automation",
+      "Model Fine-Tuning",
+    ],
+  },
+  {
+    title: "Engineering & Infrastructure",
+    code: "06",
+    skills: [
+      "Cloud Computing",
+      "DevOps Engineering",
+      "CI/CD Pipeline Development",
+      "Containerization",
+      "GPU Computing",
+      "Software Testing",
+      "Debugging & Troubleshooting",
+      "Performance Optimization",
+      "Secure Software Development",
+      "Mobile Application Development",
+    ],
+  },
+];
+
+export const PROBLEM_SOLVING = [
+  "Analytical Thinking",
+  "Complex Problem Solving",
+  "Critical Thinking",
+  "Logical Reasoning",
+  "Debugging & Root Cause Analysis",
+  "Engineering Research",
+  "Technical Investigation",
+  "System Thinking",
+  "Architecture Evaluation",
+  "Technical Decision Making",
+  "Innovation & Experimentation",
+  "Algorithmic Thinking",
+  "Performance Analysis",
+  "Independent Learning",
+  "Research-Driven Development",
 ];
 
 export interface AITool {
@@ -220,68 +329,106 @@ export const AI_TOOLS_SUBTITLE =
 
 export const AI_TOOL_GROUPS: AIToolGroup[] = [
   {
-    title: "CHAT & REASONING",
+    title: "AI Coding & Software Development",
     tools: [
-      { name: "ChatGPT", mark: "GPT", description: "Conversational reasoning, drafting and rapid exploration." },
-      { name: "Claude", mark: "CL", description: "Long-context analysis, writing and careful thinking." },
-      { name: "Gemini", mark: "GM", description: "Multimodal assistance across text, image and code." },
-      { name: "Perplexity", mark: "PX", description: "Answer engine with sources attached to every claim." },
-      { name: "DeepSeek", mark: "DS", description: "Open reasoning models for code and structured problems." },
-      { name: "Mistral Le Chat", mark: "M", description: "Fast, concise assistance from open-weight models." },
+      { name: "OpenCode", mark: "OC", description: "Terminal-native agentic coding across multi-file projects." },
+      { name: "Claude Code", mark: "CC", description: "Agentic coding in the terminal with long-context reasoning." },
+      { name: "Cursor", mark: "CU", description: "AI-first editor for refactoring, review and multi-file edits." },
+      { name: "GitHub Copilot", mark: "GH", description: "In-editor completion and pair-programming assistance." },
+      { name: "Gemini Code Assist", mark: "GC", description: "Context-aware code generation and explanation." },
+      { name: "Cline", mark: "CN", description: "Autonomous coding agent for VS Code tasks." },
+      { name: "OpenHands", mark: "OH", description: "Open agent platform for software engineering workflows." },
+      { name: "Visual Studio Code", mark: "VS", description: "Primary editor for full-stack development and debugging." },
+      { name: "IntelliJ IDEA", mark: "IJ", description: "JVM-focused IDE for Java, Spring and backend work." },
+      { name: "Git", mark: "GT", description: "Version control, branching and collaborative history." },
     ],
   },
   {
-    title: "CODING",
+    title: "Software Engineering & DevOps",
     tools: [
-      { name: "GitHub Copilot", mark: "GH", description: "In-editor pair programming and completion." },
-      { name: "Cursor", mark: "CU", description: "An editor built around AI-first workflows." },
-      { name: "OpenCode", mark: "OC", description: "Terminal-native agentic coding and refactoring." },
-      { name: "Windsurf", mark: "WS", description: "Agentic IDE for multi-file product work." },
-      { name: "Cline", mark: "CN", description: "Autonomous coding agent inside VS Code." },
-      { name: "v0", mark: "V0", description: "Prompt-to-interface generation for web products." },
+      { name: "GitHub", mark: "GH", description: "Repository hosting, review and collaboration." },
+      { name: "Docker", mark: "DK", description: "Container images and reproducible local environments." },
+      { name: "Kubernetes", mark: "K8", description: "Container orchestration and deployment operations." },
+      { name: "Terraform", mark: "TF", description: "Declarative infrastructure provisioning." },
+      { name: "GitHub Actions", mark: "GA", description: "CI/CD workflows tied to repository events." },
+      { name: "Jenkins", mark: "JK", description: "Pipeline automation for build and release." },
+      { name: "Postman", mark: "PM", description: "API requests, collections and contract checks." },
+      { name: "Playwright", mark: "PW", description: "End-to-end browser testing and automation." },
+      { name: "PyTest", mark: "PT", description: "Python test suites, fixtures and coverage." },
+      { name: "SonarQube", mark: "SQ", description: "Static analysis for quality and security signals." },
     ],
   },
   {
-    title: "IMAGE",
+    title: "Frontend Engineering",
     tools: [
-      { name: "Midjourney", mark: "MJ", description: "Atmospheric concept imagery and art direction." },
-      { name: "DALL·E", mark: "DE", description: "Prompt-driven image generation and editing." },
-      { name: "Adobe Firefly", mark: "FF", description: "Generative imagery with a commercial-safe focus." },
-      { name: "Stable Diffusion", mark: "SD", description: "Local, controllable image pipelines." },
-      { name: "Ideogram", mark: "ID", description: "Image generation with unusually strong typography." },
-      { name: "Leonardo AI", mark: "LA", description: "Game-ready assets and consistent visual systems." },
+      { name: "React.js", mark: "RE", description: "Component-driven interfaces and stateful UI." },
+      { name: "Next.js", mark: "NX", description: "Server rendering, routing and production React apps." },
+      { name: "TypeScript", mark: "TS", description: "Typed JavaScript for safer application code." },
+      { name: "Tailwind CSS", mark: "TW", description: "Utility-first styling and responsive layout." },
     ],
   },
   {
-    title: "VIDEO",
+    title: "Backend Engineering",
     tools: [
-      { name: "Runway", mark: "RW", description: "Generative video, editing and visual effects." },
-      { name: "Sora", mark: "SO", description: "Text-to-video scenes with cinematic continuity." },
-      { name: "Pika", mark: "PK", description: "Playful motion generation for short-form ideas." },
-      { name: "Luma Dream Machine", mark: "LU", description: "Image-to-motion with a filmic feel." },
-      { name: "Kling", mark: "KL", description: "Expressive character and camera movement." },
+      { name: "Django", mark: "DJ", description: "Batteries-included Python web framework." },
+      { name: "Django REST Framework", mark: "DR", description: "Structured REST APIs on Django." },
+      { name: "FastAPI", mark: "FA", description: "Typed Python APIs with async support." },
+      { name: "Spring Boot", mark: "SB", description: "Production Java services and APIs." },
+      { name: "Node.js", mark: "ND", description: "JavaScript runtime for server-side applications." },
+      { name: "NestJS", mark: "NS", description: "Modular, TypeScript-first Node framework." },
     ],
   },
   {
-    title: "AUDIO & VOICE",
+    title: "Mobile Development",
     tools: [
-      { name: "ElevenLabs", mark: "EL", description: "Natural speech synthesis and voice design." },
-      { name: "Suno", mark: "SU", description: "Full songs from a text prompt." },
-      { name: "Udio", mark: "UD", description: "Generative music with detailed direction." },
-      { name: "Murf", mark: "MU", description: "Voiceover production for product and film." },
-      { name: "Descript", mark: "DS", description: "Text-based audio and video editing." },
-      { name: "Adobe Podcast", mark: "AP", description: "Studio-grade speech cleanup in the browser." },
+      { name: "Flutter", mark: "FL", description: "Cross-platform mobile UI from one codebase." },
+      { name: "Android Studio", mark: "AS", description: "Native Android development and tooling." },
     ],
   },
   {
-    title: "DESIGN & PRODUCTIVITY",
+    title: "Database Engineering",
     tools: [
-      { name: "Figma AI", mark: "FG", description: "Design acceleration inside a shared canvas." },
-      { name: "Framer AI", mark: "FR", description: "Prompt-assisted site design and publishing." },
-      { name: "Notion AI", mark: "NT", description: "Knowledge capture, summarising and planning." },
-      { name: "Gamma", mark: "GA", description: "Fast, elegant decks from rough notes." },
-      { name: "Canva Magic Studio", mark: "CV", description: "Everyday visual production with AI assists." },
-      { name: "Zapier", mark: "ZP", description: "Automation between the tools already in use." },
+      { name: "PostgreSQL", mark: "PG", description: "Relational data, indexing and advanced queries." },
+      { name: "MongoDB", mark: "MG", description: "Document storage for flexible application data." },
+      { name: "Redis", mark: "RD", description: "Caching, queues and low-latency state." },
+      { name: "MySQL", mark: "MY", description: "Relational storage for transactional workloads." },
     ],
   },
+  {
+    title: "AI & Machine Learning",
+    tools: [
+      { name: "Hugging Face", mark: "HF", description: "Open models, datasets and inference tooling." },
+      { name: "PyTorch", mark: "PT", description: "Deep learning models and research workflows." },
+      { name: "TensorFlow", mark: "TF", description: "Production ML pipelines and model training." },
+      { name: "JAX", mark: "JX", description: "Accelerated numerical computing and research." },
+      { name: "LangChain", mark: "LC", description: "LLM application orchestration and tooling." },
+      { name: "LlamaIndex", mark: "LI", description: "Data indexing and retrieval for LLM applications." },
+      { name: "Ollama", mark: "OL", description: "Local model serving for development." },
+      { name: "vLLM", mark: "VL", description: "High-throughput LLM inference serving." },
+      { name: "MLflow", mark: "ML", description: "Experiment tracking and model lifecycle." },
+    ],
+  },
+  {
+    title: "NVIDIA Advanced Computing",
+    tools: [
+      { name: "NVIDIA CUDA", mark: "CU", description: "Parallel GPU computing and kernel development." },
+      { name: "NVIDIA TensorRT", mark: "TR", description: "GPU inference optimization and deployment." },
+      { name: "NVIDIA Triton Inference Server", mark: "TI", description: "Multi-framework model serving at scale." },
+      { name: "NVIDIA NeMo", mark: "NM", description: "Speech and language model tooling." },
+      { name: "NVIDIA Nsight Systems", mark: "NS", description: "GPU and application performance profiling." },
+    ],
+  },
+];
+
+export const AGENTIC_AI = [
+  "AI Agent Development",
+  "Autonomous Coding Agents",
+  "Multi-Agent Systems",
+  "Agent Orchestration",
+  "Tool Calling",
+  "AI Workflow Automation",
+  "LLM Integration",
+  "RAG Architecture",
+  "Context Management",
+  "AI Model Evaluation",
 ];

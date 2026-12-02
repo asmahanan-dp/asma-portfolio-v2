@@ -28,11 +28,11 @@ The post-intro page runs in this order:
 
 1. **Home** — the existing portrait scene and marquee, with a bottom seam into About.
 2. **About / THE MIND** — profile copy, facts and the atmosphere film.
-3. **Skills / THE CRAFT** — four groups built only from the existing skill data.
-4. **AI Tools / THE LAB** — all 35 existing tools, grouped by capability.
+3. **Skills / THE CRAFT** — six engineering capability groups built from the existing skill data.
+4. **AI Tools / THE LAB** — all 50 tools, grouped by capability.
 5. **Projects / THE GALLERY** — four project films on a selectable stage.
-6. **Contact / THE FINALE** — real phone, email and GitHub links, a clearly
-   labelled LinkedIn placeholder, and an appointment CTA.
+6. **Contact / THE FINALE** — real phone, email, GitHub and LinkedIn links, plus
+   an appointment CTA.
 
 ### Media map
 
@@ -50,10 +50,10 @@ failed videos with a `console.warn`. Files were not re-encoded or renamed.
 
 ## Contact details
 
-Phone, email and GitHub are restored from the project's earlier content file.
-LinkedIn was never supplied, so the UI and assistant label
-`https://www.linkedin.com/in/your-profile` as a placeholder. Replace it in
-`src/data/portfolioData.ts` rather than inventing a profile.
+Phone, email, GitHub and LinkedIn are restored from the project's earlier
+content file. The LinkedIn URL is the official public profile
+`https://www.linkedin.com/in/asma-hanan-1104a9453` and is shared by the contact
+card and the assistant from `src/data/portfolioData.ts`.
 
 ## ASMA AI
 

@@ -749,6 +749,27 @@
   text-transform: uppercase;
 }
 
+/* ---------- capability subsections ---------- */
+
+.skills-problem,
+.ai-agentic {
+  margin-top: clamp(40px, 5.5vw, 72px);
+  padding-top: clamp(24px, 3.5vw, 42px);
+  border-top: 1px solid var(--hairline);
+}
+
+.skills-problem .pf-label,
+.ai-agentic .pf-label {
+  flex-wrap: wrap;
+}
+
+.skills-problem .about-exploring,
+.ai-agentic .about-exploring {
+  margin-top: clamp(18px, 2vw, 26px);
+  padding-top: 0;
+  border-top: 0;
+}
+
 /* ---------- 05 / projects ---------- */
 
 .projects-chapter {

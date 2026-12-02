@@ -264,7 +264,7 @@ export default function FloatingSkillsScene() {
       <div className="skills-stage" ref={stageRef}>
         <div className="skills-core" aria-hidden="true">
           <span>SKILLS</span>
-          <small>24 DISCIPLINES</small>
+          <small>{SKILLS.length} DISCIPLINES</small>
         </div>
         {SKILLS.map((skill, index) => (
           <span

@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CinematicVideo from "../media/CinematicVideo";
 import SwipeTrack from "./SwipeTrack";
-import { AI_TOOLS_SUBTITLE, AI_TOOL_GROUPS } from "../../data/portfolioData";
+import { AGENTIC_AI, AI_TOOLS_SUBTITLE, AI_TOOL_GROUPS } from "../../data/portfolioData";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -118,6 +118,17 @@ export default function AIToolsChapter() {
             );
           })}
         </SwipeTrack>
+
+        <section className="ai-agentic" aria-labelledby="agentic-title">
+          <h3 className="pf-label" id="agentic-title">
+            AGENTIC AI
+          </h3>
+          <ul className="about-exploring" aria-label="Agentic AI capabilities">
+            {AGENTIC_AI.map((capability) => (
+              <li key={capability}>{capability}</li>
+            ))}
+          </ul>
+        </section>
 
         <p className="ai-legend">
           Letter marks are neutral identifiers, not official logos. Tool descriptions describe

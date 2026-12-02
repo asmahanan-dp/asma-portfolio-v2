@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { scrollToTop } from "../../lib/scroll";
+import { CONTACT } from "../../data/portfolioData";
 
 const CONTACT_VIDEO = "/videos/Woman_and_cat_in_environment_cc7c7a12.mp4";
 
@@ -10,6 +11,7 @@ type Channel = {
   href: string;
   icon: ReactNode;
   external?: boolean;
+  ariaLabel?: string;
 };
 
 const PhoneIcon = (
@@ -53,10 +55,11 @@ const CHANNELS: Channel[] = [
   },
   {
     label: "LINKEDIN",
-    value: "linkedin.com/in/asma-hanan",
-    href: "https://www.linkedin.com/in/asma-hanan/",
+    value: CONTACT.linkedinLabel,
+    href: CONTACT.linkedin,
     icon: LinkedInIcon,
     external: true,
+    ariaLabel: "Asma Hanan on LinkedIn",
   },
   {
     label: "GITHUB",
@@ -157,7 +160,7 @@ export default function ContactChapter() {
                   href={channel.href}
                   target={channel.external ? "_blank" : undefined}
                   rel={channel.external ? "noopener noreferrer" : undefined}
-                  aria-label={`${channel.label}: ${channel.value}`}
+                  aria-label={channel.ariaLabel ?? `${channel.label}: ${channel.value}`}
                 >
                   <span className="contact-link-icon">{channel.icon}</span>
                   <span className="contact-link-copy">

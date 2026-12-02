@@ -102,16 +102,9 @@ export const answers = {
   }),
 
   skills: (): AssistantReply => ({
-    text: `Asma works across ${SKILL_GROUPS.length} connected areas. Development: ${listNames(
-      SKILL_GROUPS[0]?.skills ?? [],
-      7,
-    )}. AI: ${listNames(
-      SKILL_GROUPS[1]?.skills ?? [],
-      5,
-    )}. Creative technology: ${listNames(
-      SKILL_GROUPS[2]?.skills ?? [],
-      5,
-    )}. The full craft index is on the Skills section.`,
+    text: `Asma works across ${SKILL_GROUPS.length} connected engineering areas: ${SKILL_GROUPS.map(
+      (group) => `${group.title.toLowerCase()} (${group.skills.length})`,
+    ).join(", ")}. Examples include ${listNames(SKILLS, 8)}. The full capability index is on the Skills section.`,
     chips: ["AI tools", "Projects", "Request an appointment"],
     scrollTo: "skills",
   }),
@@ -136,7 +129,7 @@ export const answers = {
   }),
 
   contact: (): AssistantReply => ({
-    text: "Here are Asma's contact details. Phone, email and GitHub are real; the LinkedIn URL is still an editable placeholder. They open directly — no form in between.",
+    text: "Here are Asma's contact details. Phone, email, GitHub and LinkedIn open directly — no form in between.",
     links: CONTACT_LINKS,
     chips: ["Request an appointment", "Projects", "About Asma"],
     scrollTo: "contact",

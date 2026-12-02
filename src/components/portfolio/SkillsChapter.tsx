@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CinematicVideo from "../media/CinematicVideo";
 import SwipeTrack from "./SwipeTrack";
-import { SKILL_GROUPS } from "../../data/portfolioData";
+import { PROBLEM_SOLVING, SKILL_GROUPS } from "../../data/portfolioData";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -124,6 +124,17 @@ export default function SkillsChapter() {
             </article>
           ))}
         </SwipeTrack>
+
+        <section className="skills-problem" aria-labelledby="problem-solving-title">
+          <h3 className="pf-label" id="problem-solving-title">
+            PROBLEM SOLVING &amp; ENGINEERING THINKING
+          </h3>
+          <ul className="about-exploring" aria-label="Problem solving and engineering thinking">
+            {PROBLEM_SOLVING.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
       </div>
     </section>
   );
